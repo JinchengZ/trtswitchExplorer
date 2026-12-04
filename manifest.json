@@ -2602,9 +2602,9 @@
         "Package": "trtswitch",
         "Type": "Package",
         "Title": "Treatment Switching",
-        "Version": "0.2.8",
+        "Version": "0.2.9",
         "Authors@R": "\n    person(\"Kaifeng\", \"Lu\", , \"kaifenglu@gmail.com\", role = c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0002-6160-7119\"))",
-        "Description": "Implements rank preserving structural failure time model (RPSFTM), iterative parameter estimation (IPE), inverse probability of censoring weights (IPCW), marginal structural model (MSM), simple two-stage estimation (TSEsimp), and improved two-stage estimation with g-estimation (TSEgest) methods for treatment switching in randomized clinical trials.",
+        "Description": "Implements rank preserving structural failure time model\n        (RPSFTM), iterative parameter estimation (IPE), inverse\n        probability of censoring weights (IPCW), marginal structural\n        model (MSM), simple two-stage estimation (TSEsimp), and\n        improved two-stage estimation with g-estimation (TSEgest)\n        methods for treatment switching in randomized clinical trials.",
         "License": "GPL (>= 2)",
         "Imports": "Rcpp (>= 1.0.9), RcppParallel (>= 5.1.5), parallel (>= 3.5),\nrlang (>= 1.0.6), data.table (>= 1.14.10), ggplot2 (>= 3.3.6),\ncowplot (>= 1.2.0)",
         "LinkingTo": "Rcpp, RcppParallel, RcppThread, BH",
@@ -2619,12 +2619,16 @@
         "BugReports": "https://github.com/kaifenglu/trtswitch/issues",
         "Config/testthat/edition": "3",
         "Config/roxygen2/version": "8.0.0",
-        "Packaged": "2026-09-26 17:27:54 UTC; kaifeng.lu",
-        "Author": "Kaifeng Lu [aut, cre] (ORCID: <https://orcid.org/0000-0002-6160-7119>)",
+        "RoxygenNote": "7.3.3",
+        "Packaged": "2026-12-02 21:18:41 UTC; root",
+        "Author": "Kaifeng Lu [aut, cre] (ORCID:\n        <https://orcid.org/0000-0002-6160-7119>)",
         "Maintainer": "Kaifeng Lu <kaifenglu@gmail.com>",
-        "Repository": "CRAN",
-        "Date/Publication": "2026-09-26 18:20:02 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-09-29 10:10:16 UTC; windows",
+        "Repository": "https://cran.r-universe.dev",
+        "Date/Publication": "2026-12-02 17:39:49 UTC",
+        "RemoteUrl": "https://github.com/cran/trtswitch",
+        "RemoteRef": "HEAD",
+        "RemoteSha": "7207cf8cb7d90a3cd72aea14e028cd1b06960109",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-02 21:23:02 UTC; windows",
         "Archs": "x64"
       }
     },
@@ -3003,7 +3007,7 @@
       "checksum": "69bedeb616879d5c94da0cf6547a3e1d"
     },
     "R/analysis_extras.R": {
-      "checksum": "2c8183e7e52dd8ae6f830b9fb5392871"
+      "checksum": "1a76bce4a79b11f2202cdac5f1b1bc5c"
     },
     "R/app_ui.R": {
       "checksum": "bd30f17ff9c6a545265713466b080c1b"
@@ -3012,34 +3016,34 @@
       "checksum": "7372e45a75be56a740be56b7fd30ce26"
     },
     "R/core.R": {
-      "checksum": "91a08bed23a5dfff29224721c5da3db1"
+      "checksum": "da697e329d7fa65b9ada27e7e2b30d86"
     },
     "R/data_helpers.R": {
       "checksum": "c226905879ecdd5bb9fe63facff2a2b0"
     },
     "R/datasets.R": {
-      "checksum": "8741a339a40e6742ffb22ac46a63ddf0"
+      "checksum": "86671fbe55d737fe18e55e4039f7f249"
     },
     "R/diagnostics.R": {
       "checksum": "663c9ef43addf2eaaeaaf0d44041daf5"
     },
     "R/guide.R": {
-      "checksum": "eb413e29f01d7211082eed03042ced22"
+      "checksum": "6660f8c986f5886878aafcfa5fdd12db"
     },
     "R/help_text.R": {
       "checksum": "508743d46361713dcd34d295303e8f9c"
     },
     "R/insights.R": {
-      "checksum": "661131a398a849cb8aa5820640654aaf"
+      "checksum": "8e53aa740ec788431e9ea35bbd00fdef"
     },
     "R/mod_analysis.R": {
-      "checksum": "d24b553fd87e8cac51b76d25a260477c"
+      "checksum": "cdbf7050d066f244c61562e270095b80"
     },
     "R/mod_compare.R": {
       "checksum": "5e6dd175110233ac61d5610473237bc8"
     },
     "R/mod_data.R": {
-      "checksum": "7b82614e1d8e36dc8bc044aa0d2b18ea"
+      "checksum": "26ecf335eaeea2b2264ad9c8b189ff97"
     },
     "R/mod_intro.R": {
       "checksum": "bab9fb5332feeb6ed4158b9468bace2d"
@@ -3054,16 +3058,16 @@
       "checksum": "14fc8cfe335839751ebfa65cf41fb9f2"
     },
     "R/mod_validation.R": {
-      "checksum": "6894496559d47ae5f736315531a02540"
+      "checksum": "7b671d58ae82e543f4ad0b9e9acbd867"
     },
     "R/mod_vignettes.R": {
       "checksum": "fa736a5c52f417be8f21f77d4a025b03"
     },
     "R/planner.R": {
-      "checksum": "086fde474009a802bc17248c481ce9c2"
+      "checksum": "afdbe3776cd6b2d688236944da409f6c"
     },
     "R/registry.R": {
-      "checksum": "5a870e5e70efcd2fb4371e05b24dab6e"
+      "checksum": "25c98d76d540eb5f7fbd0d9b8bee7df2"
     },
     "R/report.R": {
       "checksum": "9a58b319b3ba1d58988b26ec9867d191"
@@ -3075,7 +3079,7 @@
       "checksum": "2077c737d7916bdf2d6e6712bb496032"
     },
     "R/sensitivity.R": {
-      "checksum": "3566ec066c3faae96a789a59c05e2616"
+      "checksum": "621c36d1370927db48dc285b15e96e11"
     },
     "R/settings.R": {
       "checksum": "45026e276a791954ead8d593c5a560d3"
@@ -3084,13 +3088,13 @@
       "checksum": "ca3b10c46bb95f53c4a0a04fad9634a0"
     },
     "R/summary_view.R": {
-      "checksum": "dc7edf413fae55b8dc989a4a8dc2e51b"
+      "checksum": "6e63783d8f67db47a7164ca310a4fe7e"
     },
     "R/templates.R": {
       "checksum": "1a2f6c211ae145488a841338769e7dbe"
     },
     "R/validation.R": {
-      "checksum": "cfb32f34385e5a92cffdb4de34fedce8"
+      "checksum": "e6a9a414577cea6ef0307330649f9354"
     }
   },
   "users": null

@@ -38,8 +38,10 @@ Section workstream); GitHub redirects a transferred repository, so the links kee
 4. **Connect Cloud**: sign in at https://connect.posit.cloud with GitHub, Publish, Shiny, the
    repository and branch `main`, primary file `app.R`. Under Variables set
    `TRTSWITCH_APP_ALLOW_UPLOAD=false` and `TRTSWITCH_APP_DAEMONS=1`. The free plan publishes public
-   content from public repositories and republishes on every push. It reads `manifest.json`;
-   regenerate it with `dev/update_manifest.R` when the app starts using another package. Put the
+   content from public repositories and republishes on every push. It installs the package
+   versions recorded in `manifest.json`; regenerate it with `dev/update_manifest.R` when the app
+   uses another package, needs a newer version of one, or gains a file in `R/`
+   (`tests/testthat/test-deploy.R` fails when it is out of date). Put the
    address of the app in `_pkgdown.yml`, the README, the Guide tab and the repository's website
    field.
 5. **r-universe** (binaries for Windows, macOS and Linux): create the repository
