@@ -1,0 +1,11 @@
+.Rhistory
+.RData
+.Rproj.user/
+*.Rcheck/
+*.tar.gz
+docs/
+tests/testthat/_snaps/
+# private notes, kept on the local computer only
+NOTES_FOR_JENI.md
+NOTE_FOR_KAIFENG.md
+dev/trtswitch_pr.md

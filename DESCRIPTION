@@ -1,0 +1,50 @@
+Package: trtswitchExplorer
+Type: Package
+Title: A Shiny Front End for the 'trtswitch' Package
+Version: 0.2.1
+Authors@R: c(
+    person("Jincheng", "Zhou", role = c("aut", "cre"), email = "jeni.jincheng.zhou@gmail.com"),
+    person("Kaifeng", "Lu", role = "aut", email = "kaifenglu@gmail.com",
+           comment = c(ORCID = "0000-0002-6160-7119")))
+Description: Runs the six treatment-switching adjustments of the 'trtswitch'
+    package (rank preserving structural failure time models, iterative
+    parameter estimation, simple two-stage estimation, two-stage estimation
+    with g-estimation, inverse probability of censoring weights, and marginal
+    structural models) on bundled examples or uploaded data, with pre-run
+    checks, plain-language summaries, sensitivity analyses, an HTML report,
+    and an exported R script that reproduces every number shown.
+License: GPL (>= 2)
+URL: https://github.com/JinchengZ/trtswitchExplorer, https://jinchengz.github.io/trtswitchExplorer/
+BugReports: https://github.com/JinchengZ/trtswitchExplorer/issues
+Encoding: UTF-8
+Depends: R (>= 4.4.0)
+Imports:
+    shiny (>= 1.8.1),
+    bslib (>= 0.7.0),
+    trtswitch (>= 0.2.9),
+    survival,
+    ggplot2,
+    DT,
+    bsicons,
+    htmltools,
+    jsonlite,
+    base64enc,
+    stats,
+    utils,
+    tools,
+    grDevices,
+    graphics
+Suggests:
+    mirai (>= 2.0.0),
+    promises,
+    later,
+    readxl,
+    haven,
+    officer,
+    rpsftm,
+    callr,
+    chromote,
+    httpuv,
+    withr,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3

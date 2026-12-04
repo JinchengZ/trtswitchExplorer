@@ -1,0 +1,15 @@
+^app\.R$
+^run_app\.R$
+^NOTES_FOR_JENI\.md$
+^DEPLOY\.md$
+^Dockerfile$
+^\.github$
+^.*\.Rproj$
+^\.Rproj\.user$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^manifest\.json$
+^dev$
+^NOTE_FOR_KAIFENG\.md$
+^\.gitignore$

@@ -1,0 +1,25 @@
+url: https://jinchengz.github.io/trtswitchExplorer
+
+template:
+  bootstrap: 5
+  bootswatch: flatly
+
+home:
+  title: trtswitch explorer
+  links:
+  - text: The trtswitch package
+    href: https://kaifenglu.github.io/trtswitch/
+  - text: Try the app online
+    href: https://connect.posit.cloud/   # replace with the app's address once deployed
+
+navbar:
+  left:
+  - text: Home
+    href: index.html
+  - text: Reference
+    href: reference/index.html
+  - text: trtswitch
+    href: https://kaifenglu.github.io/trtswitch/
+  right:
+  - icon: fa-github
+    href: https://github.com/JinchengZ/trtswitchExplorer
