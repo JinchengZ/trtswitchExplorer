@@ -46,6 +46,23 @@ test_that("app settings come from options or environment variables", {
   html <- as.character(htmltools::renderTags(dataUI("data"))$html)
   expect_false(grepl('value="upload"', html, fixed = TRUE))
   expect_match(html, "bundled data only", fixed = TRUE)
+  # the public version renders no upload field and does not invite uploads
+  expect_false(grepl('id="data-file"', html, fixed = TRUE))
+  expect_false(grepl('id="data-adsl_file"', html, fixed = TRUE))
+  intro <- as.character(htmltools::renderTags(introUI("intro"))$html)
+  expect_match(intro, "does not accept uploaded data", fixed = TRUE)
+  expect_false(grepl("Upload one row per patient", intro, fixed = TRUE))
+  expect_false(grepl("upload the same file first", as.character(htmltools::renderTags(analysisUI("analysis"))$html), fixed = TRUE))
+  # and the local version keeps them
+  options(trtswitch_app.allow_upload = TRUE)
+  expect_match(as.character(htmltools::renderTags(dataUI("data"))$html), 'id="data-file"', fixed = TRUE)
+  expect_match(as.character(htmltools::renderTags(introUI("intro"))$html), "Upload one row per patient", fixed = TRUE)
+})
+
+test_that("the Guide links the online version and names the team as the JSS article does", {
+  html <- as.character(htmltools::renderTags(guideUI())$html)
+  expect_match(html, APP_URL, fixed = TRUE)
+  expect_match(html, "Treatment Switch Software Subteam, co-led by Kaifeng Lu and Ray Lin", fixed = TRUE)
 })
 
 test_that("the report carries the diagnostics, a data checksum and the citation", {

@@ -37,3 +37,17 @@ test_that("an unknown section falls back to its printed text", {
   expect_identical(b[[1]]$text, c(" a  b", " 1  2"))
   expect_identical(b[[2]], list(type = "item", id = "X1"))
 })
+
+test_that("missing-predictor tables label the count columns as trtswitch's print does", {
+  # on the row "Included in model", `missing` and `missing_pct` hold the number and percent included
+  tab <- data.frame(trtrand = 0, model = "Denominator",
+                    predictor = c("cattdc", "Any covariates missing", "Included in model"),
+                    missing = c(118, 118, 2027), total = 2145, missing_pct = c(5.5, 5.5, 94.5))
+  h <- as.character(html_table(tab))
+  expect_match(h, ">Observations, n</span>", fixed = TRUE)
+  expect_match(h, ">Observations, %</span>", fixed = TRUE)
+  expect_false(grepl(">missing<", h, fixed = TRUE))
+  # other tables keep their headers
+  h2 <- as.character(html_table(data.frame(predictor = "bprog", missing = 3)))
+  expect_match(h2, ">missing</th>", fixed = TRUE)
+})

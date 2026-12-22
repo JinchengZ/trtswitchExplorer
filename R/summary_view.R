@@ -70,7 +70,15 @@ COL_LABELS <- c(n = "N", event_n = "Events", event_pct = "Events %", pd_n = "Pro
 html_table <- function(df) {
   df <- as.data.frame(df, stringsAsFactors = FALSE)
   num <- vapply(df, is.numeric, TRUE)
-  head_lab <- function(nm) if (!is.na(COL_LABELS[nm])) span(title = nm, COL_LABELS[[nm]]) else nm
+  # the missing-predictor tables hold the number included in `missing` on the
+  # "Included in model" row: use the neutral header of trtswitch's print method
+  inclusion <- "predictor" %in% names(df) && any(df$predictor %in% "Included in model")
+  head_lab <- function(nm) {
+    if (inclusion && nm %in% c("missing", "missing_pct"))
+      return(span(title = paste(nm, "(the number included on the row 'Included in model')"),
+                  if (nm == "missing") "Observations, n" else "Observations, %"))
+    if (!is.na(COL_LABELS[nm])) span(title = nm, COL_LABELS[[nm]]) else nm
+  }
   tags$div(class = "table-responsive",
     tags$table(class = "table table-sm table-hover summary-table mb-0",
       tags$thead(tags$tr(lapply(seq_along(df), function(k)

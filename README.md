@@ -8,7 +8,10 @@ treatment-switching methods (RPSFTM, IPE, simple two-stage, two-stage with g-est
 MSM) on bundled examples, uploaded data or ADaM data, with the decisions that change the result
 exposed as options, and an exported R script that reproduces every number the app shows.
 
-Status: third version (23 Nov 2026). For exploration and teaching. Analyses for a deliverable
+**Try it online:** [the app on Posit Connect Cloud](https://01a29ff4-3a53-7fbc-4155-1ec08bfd3fcb.share.connect.posit.cloud/),
+with the bundled data only. To analyze your own data, run it on your computer (below).
+
+Status: version 0.2.1 (December 2026). For exploration and teaching. Analyses for a deliverable
 should be run from the exported script in a qualified environment.
 
 ## Run

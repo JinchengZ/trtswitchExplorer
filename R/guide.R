@@ -1,6 +1,9 @@
 # Guide tab: how to choose and apply a method, references, how to cite, and
 # how to run the app on your own computer.
 
+# the public version on Posit Connect Cloud (bundled data only)
+APP_URL <- "https://01a29ff4-3a53-7fbc-4155-1ec08bfd3fcb.share.connect.posit.cloud/"
+
 REFERENCES <- list(
   "Methods" = c(
     "Robins JM, Tsiatis AA. Correcting for non-compliance in randomized trials using rank preserving structural failure time models. Communications in Statistics - Theory and Methods. 1991;20(8):2609-2631.",
@@ -60,8 +63,10 @@ guideUI <- function() {
       lapply(names(REFERENCES), function(g) tagList(h6(g), tags$ol(class = "small", lapply(REFERENCES[[g]], tags$li))))),
     card(card_header("About and how to cite"),
       p(class = "small", "A front end for the ", a("trtswitch", href = "https://kaifenglu.github.io/trtswitch/", target = "_blank"),
-        " R package (CRAN), developed by the ASA Biopharmaceutical Section Oncology Treatment Switch Workstream, led by Kaifeng Lu."),
+        " R package (CRAN), developed and maintained by Kaifeng Lu within the ASA Biopharmaceutical Section (BIOP) Treatment Switch Software Subteam, co-led by Kaifeng Lu and Ray Lin."),
       p(class = "small mb-1", strong("Cite trtswitch: ")), p(class = "small", cite_text()),
+      h6("Online version"),
+      p(class = "small", "With the bundled data only: ", a(APP_URL, href = APP_URL, target = "_blank"), "."),
       h6("Run the app on your computer"),
       p(class = "small mb-1", "Your data then stay on your computer. In R 4.6 or later:"),
       tags$pre(class = "small", 'install.packages("pak")\npak::pak("JinchengZ/trtswitchExplorer")\ntrtswitchExplorer::run_app()'),

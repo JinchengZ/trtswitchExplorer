@@ -1,7 +1,7 @@
 # Data module: a bundled example, an uploaded file, or counting-process data
 # built from ADaM with trtswitch::preptdc(); optional data steps (rx, the
-# administrative censoring time, one row per patient, the secondary baseline
-# at the switch); a screening of what the data support; a preview.
+# administrative censoring time, the secondary baseline at the switch, then
+# one row per patient); a screening of what the data support; a preview.
 #
 # Returns a reactive list: data, code (rebuilds the data in a script), truth
 # and truth_code (simulated examples), key (example key, or NULL), name,
@@ -22,7 +22,8 @@ dataUI <- function(id) {
         sprintf("input['%s'] == 'example'", ns("source")),
         selectInput(ns("example"), "Example", choices = example_choices(), selected = "immdef"),
         uiOutput(ns("example_text"))),
-      conditionalPanel(
+      # the public version (uploads off) does not render the upload fields at all
+      if (allow_upload()) conditionalPanel(
         sprintf("input['%s'] == 'upload'", ns("source")),
         fileInput(ns("file"), "File (csv, txt, xlsx, sas7bdat, xpt, rds)",
                   accept = c(".csv", ".txt", ".xlsx", ".xls", ".sas7bdat", ".xpt", ".rds")),
@@ -36,7 +37,7 @@ dataUI <- function(id) {
         radioButtons(ns("adam_src"), NULL, if (allow_upload()) c("The adsl and adtdc shipped with trtswitch" = "bundled",
                                                                  "Upload ADSL and the time-dependent data" = "upload")
                                            else c("The adsl and adtdc shipped with trtswitch" = "bundled")),
-        conditionalPanel(
+        if (allow_upload()) conditionalPanel(
           sprintf("input['%s'] == 'upload'", ns("adam_src")),
           fileInput(ns("adsl_file"), "ADSL: one row per patient, with the dates"),
           fileInput(ns("adtdc_file"), "Time-dependent covariates: ID, PARAMCD, ADT, AVAL")),
@@ -200,18 +201,18 @@ dataServer <- function(id, request = reactiveVal(NULL)) {
             selectInput(ns("c_unit"), "Time unit of the analysis", names(UNIT_DAYS)),
             textInput(ns("c_name"), "New column", "censor_time"),
             actionButton(ns("c_go"), "Add C", class = "btn-sm btn-outline-primary"))),
+        section("Secondary baseline at the switch",
+          "For two-stage methods. Patients who switched without progression get pd = 1 at the switch, and those who switched before progression get pd_time = switch time. The fit applies this rule by itself, but the time to progression also decides at which interval the covariates at the secondary baseline are read: with interval data, recode before 'One row per patient'.",
+          pick("sb_pd", "Progression indicator", "pd"), pick("sb_pdt", "Time to progression", "pd_time"),
+          pick("sb_sw", "Switch indicator", "swtrt"), pick("sb_swt", "Time to switch", "swtrt_time"),
+          actionButton(ns("sb_go"), "Recode", class = "btn-sm btn-outline-primary")),
         if (counting) section("One row per patient from the intervals",
-          "For RPSFTM, IPE and simple two-stage: keeps the last interval of each patient (time = its tstop). Covariates chosen below are taken at the last interval starting on or before progression, as in the tsesimp vignette.",
+          "For RPSFTM, IPE and simple two-stage: keeps the last interval of each patient (time = its tstop). Covariates chosen below are taken at the last interval starting on or before progression, as in the tsesimp vignette. For patients who switched without, or before, progression, apply 'Secondary baseline at the switch' first, so that their covariates are read at the switch.",
           pick("cl_id", "Subject ID", "id"), pick("cl_tstart", "tstart", "tstart"), pick("cl_tstop", "tstop", "tstop"),
           pick("cl_pdtime", "Time to progression (optional)", "pd_time"),
           selectizeInput(ns("cl_atpd"), "Covariates at the secondary baseline", choices = d$screen$time_varying %||% cols,
                          multiple = TRUE, options = list(placeholder = "none")),
-          actionButton(ns("cl_go"), "Collapse", class = "btn-sm btn-outline-primary")),
-        section("Secondary baseline at the switch",
-          "For two-stage methods: writes into the data what trtswitch does anyway, so that the rule is visible: patients who switched without progression get pd = 1 at the switch, and those who switched before progression get pd_time = switch time.",
-          pick("sb_pd", "Progression indicator", "pd"), pick("sb_pdt", "Time to progression", "pd_time"),
-          pick("sb_sw", "Switch indicator", "swtrt"), pick("sb_swt", "Time to switch", "swtrt_time"),
-          actionButton(ns("sb_go"), "Recode", class = "btn-sm btn-outline-primary")))
+          actionButton(ns("cl_go"), "Collapse", class = "btn-sm btn-outline-primary")))
     })
     output$rx_exp_ui <- renderUI({
       tr <- input$rx_treat

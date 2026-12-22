@@ -61,7 +61,8 @@ introUI <- function(id) {
         "A simulated trial with a known answer. RPSFTM runs with the bootstrap, and the result appears beside ITT and the true hazard ratio.",
         actionButton(ns("try"), "Run the example", icon = icon("play"), class = "btn-primary")),
       entry_card("upload", "Analyze your data",
-        "Upload one row per patient or one row per interval, or build the data from ADaM. The Data tab then shows which methods the data support.",
+        if (allow_upload()) "Upload one row per patient or one row per interval, or build the data from ADaM. The Data tab then shows which methods the data support."
+        else "This public version uses the bundled data. To analyze your own data, run the app on your computer (see the Guide tab); the Data tab then shows which methods the data support.",
         actionButton(ns("own"), "Go to Data", icon = icon("arrow-right"), class = "btn-outline-primary")),
       entry_card("list-check", "Start from a method",
         tagList(selectInput(ns("method"), NULL, method_choices(), width = "100%"), uiOutput(ns("needs"))),
@@ -98,7 +99,8 @@ introUI <- function(id) {
     p(class = "small text-muted mt-3",
       "For exploration and teaching. Every number comes from trtswitch and can be reproduced from the exported script;",
       "analyses for a deliverable should be run from that script in a qualified environment.",
-      "Uploaded files go only to the R session that serves the app, and Shiny deletes them when the session ends."))
+      if (allow_upload()) "Uploaded files go only to the R session that serves the app, and Shiny deletes them when the session ends."
+      else "This public version does not accept uploaded data."))
 }
 
 introServer <- function(id) {
