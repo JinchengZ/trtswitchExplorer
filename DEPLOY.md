@@ -48,9 +48,10 @@ transferred repository, so the links keep working.
     installs the package versions recorded in `manifest.json`;
     regenerate it with `dev/update_manifest.R` when the app uses another
     package, needs a newer version of one, or gains a file in `R/`
-    (`tests/testthat/test-deploy.R` fails when it is out of date). Put
-    the address of the app in `_pkgdown.yml`, the README, the Guide tab
-    and the repository’s website field.
+    (`tests/testthat/test-deploy.R` fails when it is out of date). The
+    address of the app is in `_pkgdown.yml`, the README and the Guide
+    tab (`APP_URL` in `R/guide.R`); also put it in the repository’s
+    website field.
 
 5.  **r-universe** (binaries for Windows, macOS and Linux): create the
     repository `JinchengZ/JinchengZ.r-universe.dev` with one file,
