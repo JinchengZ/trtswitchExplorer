@@ -1,5 +1,6 @@
-# Guide tab: how to choose and apply a method, references, how to cite, and
-# how to run the app on your own computer.
+# Learn > Methods and references: the decisions that change the result, the
+# glossary, the validation checks, the references, how to cite and how to run
+# the app on your own computer; and the Methods at a glance table of 3. Compare.
 
 # the public version on Posit Connect Cloud (bundled data only)
 APP_URL <- "https://01a29ff4-3a53-7fbc-4155-1ec08bfd3fcb.share.connect.posit.cloud/"
@@ -23,54 +24,86 @@ REFERENCES <- list(
     "ICH E9(R1) addendum on estimands and sensitivity analysis in clinical trials. 2019.",
     "US FDA. Approaches to assessment of overall survival in oncology clinical trials. Draft guidance for industry. August 2025."))
 
-guideUI <- function() {
-  layout_columns(
-    col_widths = c(6, 6),
-    card(card_header("Choose a method: four groups of questions"),
-      p(class = "small", "The SAP planner asks them one by one and says which methods fit. In short:"),
-      tags$ol(class = "small",
-        tags$li(strong("Estimand and role. "), "What do patients switch to, and in which arms? The adjusted analysis answers a hypothetical question and is supplementary to ITT."),
-        tags$li(strong("Switching pattern. "), "Only after a defined event, usually progression, or at any time? Soon after it, or after a delay? What share switches?"),
-        tags$li(strong("Data. "), "Switch dates; covariates at the event that allows switching; covariates measured repeatedly until the switch."),
-        tags$li(strong("Assumptions. "), "A common treatment effect (RPSFTM, IPE); no unmeasured confounding of the switching decision (two-stage, IPCW, MSM).")),
-      p(class = "small", "Report two adjustments that rest on different assumptions beside ITT: agreement is reassuring, and disagreement shows which assumption to check."),
-      tags$table(class = "table table-sm small",
-        tags$thead(tags$tr(tags$th("Method"), tags$th("Function"), tags$th("Data"), tags$th("Rests on"))),
+# the issue page of the repository: bug reports and suggestions
+FEEDBACK_URL <- "https://github.com/JinchengZ/trtswitchExplorer/issues/new/choose"
+
+# ---- Methods at a glance (3. Compare) ----
+GLANCE_APPROACH <- c(rpsftm = "Randomization-based: a structural model of time on treatment",
+                     ipe = "Randomization-based: the structural model, fitted with an AFT model",
+                     tsesimp = "Observational: switchers against non-switchers at a secondary baseline",
+                     tsegest = "Observational: g-estimation after a secondary baseline",
+                     ipcw = "Observational: switchers censored, the rest weighted",
+                     msm = "Observational: the switch as a weighted time-varying treatment")
+GLANCE_SENSITIVITY <- c(rpsftm = "Another g-estimation test; a smaller effect in control-arm switchers; without re-censoring",
+                        ipe = "Other AFT distributions; a smaller effect in control-arm switchers; without re-censoring",
+                        tsesimp = "Other AFT distributions; without re-censoring",
+                        tsegest = "The spline for time and Firth's correction in the switching model; without re-censoring",
+                        ipcw = "Unstabilized or truncated weights; a Cox switching model",
+                        msm = "Unstabilized or truncated weights")
+
+methods_glance_ui <- function() {
+  tagList(
+    p(class = "small text-muted", "How the six methods differ. The two randomization-based methods rest on a common treatment effect;",
+      "the four observational methods rest on no unmeasured confounding of the switching decision."),
+    div(class = "table-responsive",
+      tags$table(class = "table table-sm small align-middle glance-table",
+        tags$thead(tags$tr(tags$th("Method"), tags$th("Approach"), tags$th(class = "text-nowrap", "One row per"),
+                           tags$th("Required arguments"), tags$th("Rests on"), tags$th("When it fits"),
+                           tags$th("Sensitivity analyses the app runs"))),
         tags$tbody(lapply(names(METHODS), function(k) {
           m <- METHODS[[k]]
-          tags$tr(tags$td(m$label), tags$td(code(paste0(m$fn, "()"))),
-                  tags$td(if (m$format == "subject") "one row per patient" else "counting process"),
-                  tags$td(m$assumption))
+          tags$tr(tags$td(class = "text-nowrap", strong(m$label), br(), code(paste0(m$fn, "()"))),
+                  tags$td(GLANCE_APPROACH[[k]]),
+                  tags$td(if (m$format == "subject") "patient" else "interval"),
+                  tags$td(lapply(m$required, function(r) tags$code(class = "me-1", r))),
+                  tags$td(m$assumption), tags$td(m$when), tags$td(GLANCE_SENSITIVITY[[k]]))
         })))),
-    card(card_header("Apply it: the steps that change the result"),
-      h6("Re-censoring: three decisions", help_icon("recensoring")),
-      tags$ul(class = "small",
-        tags$li(strong("Whether: "), "report with and without re-censoring (NICE TSD 24). The app runs both by default."),
-        tags$li(strong("To whom: "), "every patient in the switching arm, not only the switchers. D* = min(C, e^psi C) uses only C and psi, never the switch time."),
-        tags$li(strong("On what: "), "administrative censoring times only, C = data cut-off minus randomization (+1), for every patient, including those with events.")),
-      h6("The interval", help_icon("interval")),
-      tags$ul(class = "small",
-        tags$li("An interval that treats psi, the acceleration factor or the weights as known is too narrow."),
-        tags$li("The ITT-anchored interval (ITT p-value preserved) is valid only when the ITT test, the g-estimation test and the final model are the same statistic; re-censoring breaks this."),
-        tags$li("Bootstrap the whole procedure, with a fixed seed, and report failed replicates. Use the same strata as the ITT analysis in every step.")),
-      h6("Two-stage: the secondary baseline is a definition", help_icon("secondary_baseline")),
-      tags$ul(class = "small",
-        tags$li("State which date: radiographic progression, the confirming assessment, or the switch decision."),
-        tags$li("Covariates at or before it; switching soon after it (trtswitch rescales from progression, so the gap counts as treated); enough non-switchers.")),
-      h6("Deliver"),
-      p(class = "small", "The R code tab gives a script that reproduces the run. Analyses for a deliverable should be run from a script, in a qualified environment, with the version and seed recorded.")),
-    card(card_header("References"),
-      lapply(names(REFERENCES), function(g) tagList(h6(g), tags$ol(class = "small", lapply(REFERENCES[[g]], tags$li))))),
-    card(card_header("About and how to cite"),
-      p(class = "small", "A front end for the ", a("trtswitch", href = "https://kaifenglu.github.io/trtswitch/", target = "_blank"),
-        " R package (CRAN), developed and maintained by Kaifeng Lu within the ASA Biopharmaceutical Section (BIOP) Treatment Switch Software Subteam, co-led by Kaifeng Lu and Ray Lin."),
-      p(class = "small mb-1", strong("Cite trtswitch: ")), p(class = "small", cite_text()),
-      h6("Online version"),
-      p(class = "small", "With the bundled data only: ", a(APP_URL, href = APP_URL, target = "_blank"), "."),
-      h6("Run the app on your computer"),
-      p(class = "small mb-1", "Your data then stay on your computer. In R 4.6 or later:"),
-      tags$pre(class = "small", 'install.packages("pak")\npak::pak("JinchengZ/trtswitchExplorer")\ntrtswitchExplorer::run_app()'),
-      p(class = "small text-muted mb-0", sprintf("trtswitch %s, %s. For exploration and teaching; every result can be reproduced from the exported script.",
-                                                utils::packageVersion("trtswitch"), R.version.string)))
-  )
+    p(class = "small mb-0", strong("Report two adjustments that rest on different assumptions, beside ITT. "),
+      "Agreement is reassuring; disagreement shows which assumption to check. ITT remains the primary analysis."))
+}
+
+# ---- Learn > Methods and references ----
+methodsUI <- function(validation_id = "val") {
+  tagList(
+    div(class = "mb-3",
+      h4(class = "mb-1", "Methods and references"),
+      p(class = "text-muted small mb-0", "The decisions that change the result, the terms, how the numbers are checked, and the references.",
+        "How the six methods differ is on 3. Compare, under Methods at a glance.")),
+    accordion(
+      id = "methods_acc", open = "Key decisions", multiple = TRUE,
+      accordion_panel("Key decisions", icon = bsicons::bs_icon("signpost-split"),
+        layout_columns(col_widths = c(4, 4, 4), fill = FALSE,
+          div(h6("Re-censoring", help_icon("recensoring")),
+            tags$ul(class = "small",
+              tags$li(strong("Whether: "), "report with and without re-censoring (NICE TSD 24). The app runs both by default."),
+              tags$li(strong("To whom: "), "every patient in the switching arm, not only the switchers. D* = min(C, e^psi C) uses only C and psi, never the switch time."),
+              tags$li(strong("On what: "), "administrative censoring times only, C = data cut-off minus randomization (+1), for every patient, including those with events."))),
+          div(h6("The interval", help_icon("interval")),
+            tags$ul(class = "small",
+              tags$li("An interval that treats psi, the acceleration factor or the weights as known is too narrow."),
+              tags$li("The ITT-anchored interval (ITT p-value preserved) is valid only when the ITT test, the g-estimation test and the final model are the same statistic; re-censoring breaks this."),
+              tags$li("Bootstrap the whole procedure, with a fixed seed, and report failed replicates. Use the same strata as the ITT analysis in every step."))),
+          div(h6("The secondary baseline (two-stage)", help_icon("secondary_baseline")),
+            tags$ul(class = "small",
+              tags$li("State which date: radiographic progression, the confirming assessment, or the switch decision."),
+              tags$li("trtswitch uses the switch date for patients who switch with no progression recorded, or before it; take their covariates at that date too."),
+              tags$li("Covariates at or before it; switching soon after it (trtswitch rescales from the secondary baseline, so the gap counts as treated); enough non-switchers.")))),
+        p(class = "small mb-0", "Analyses for a deliverable should be run from the exported script, in a qualified environment, with the versions and the seed recorded.")),
+      accordion_panel("Glossary", icon = bsicons::bs_icon("book"), glossary_ui()),
+      accordion_panel("How the numbers are checked", icon = bsicons::bs_icon("shield-check"), validationUI(validation_id)),
+      accordion_panel("References", icon = bsicons::bs_icon("journal-text"),
+        lapply(names(REFERENCES), function(g) tagList(h6(g), tags$ol(class = "small", lapply(REFERENCES[[g]], tags$li))))),
+      accordion_panel("About, citation and running the app on your computer", icon = bsicons::bs_icon("info-circle"),
+        p(class = "small", "A front end for the ", a("trtswitch", href = "https://kaifenglu.github.io/trtswitch/", target = "_blank"),
+          " R package (CRAN), developed and maintained by Kaifeng Lu within the ASA Biopharmaceutical Section (BIOP) Treatment Switch Software Subteam, co-led by Kaifeng Lu and Ray Lin."),
+        p(class = "small mb-1", strong("Cite trtswitch: ")), p(class = "small", cite_text()),
+        h6("Online version"),
+        p(class = "small", "With the bundled data only: ", a(APP_URL, href = APP_URL, target = "_blank"), "."),
+        h6("Run the app on your computer"),
+        p(class = "small mb-1", "Your data then stay on your computer. In R 4.6 or later:"),
+        tags$pre(class = "small", 'install.packages("pak")\npak::pak("JinchengZ/trtswitchExplorer")\ntrtswitchExplorer::run_app()'),
+        h6("Feedback"),
+        p(class = "small", "Bug reports and suggestions are welcome as ", a("GitHub issues", href = FEEDBACK_URL, target = "_blank"), "."),
+        p(class = "small text-muted mb-0", sprintf("trtswitch %s, %s. For exploration and teaching; every result can be reproduced from the exported script.",
+                                                  utils::packageVersion("trtswitch"), R.version.string)))))
 }

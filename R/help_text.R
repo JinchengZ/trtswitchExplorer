@@ -1,5 +1,5 @@
 # Short explanations shown in popovers next to headings ("i" icons), and in
-# the glossary of the Guide tab. One place, so the wording stays consistent.
+# the glossary of Learn > Methods and references. One place, so the wording stays consistent.
 
 HELP <- list(
   story = list(term = "Summary of the run",

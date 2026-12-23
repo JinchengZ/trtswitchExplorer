@@ -1,12 +1,13 @@
-# Why trust these numbers: what is checked, and the checks run here.
+# Why trust these numbers: what is checked, and the checks run here. Shown in
+# Learn > Methods and references, under "How the numbers are checked".
 
 validationUI <- function(id) {
   ns <- NS(id)
   tagList(
     layout_columns(
       col_widths = c(7, 5), fill = FALSE,
-      card(card_header("Why trust these numbers"),
-        p("Every estimate in the app is computed by trtswitch. The app checks, in five ways, that the numbers it shows are the ones trtswitch gives, and that they agree with other software where other software exists:"),
+      div(h6("Why trust these numbers"),
+        p(class = "small", "Every estimate in the app is computed by trtswitch. The app checks, in five ways, that the numbers it shows are the ones trtswitch gives, and that they agree with other software where other software exists:"),
         tags$ol(class = "small",
           tags$li(strong("Independent implementations. "), "The RPSFTM estimate agrees with the rpsftm package, and the final Cox model of every method, refitted with the survival package, gives the same hazard ratio."),
           tags$li(strong("The trtswitch vignettes. "), "Each vignette example, run in the app, gives the vignette's own result, to 8 decimal places."),
@@ -14,13 +15,14 @@ validationUI <- function(id) {
           tags$li(strong("Reproducible scripts. "), "The R script the app exports reproduces its result in a clean R session."),
           tags$li(strong("Data steps. "), "Each data step reproduces the definition it replaces (rx as in the rpsftm vignette, C as computed by preptdc, the SHIVA01 example data).")),
         p(class = "small mb-0", "The same checks, and more than 800 tests of the app itself (browser tests included), run on every change of the code, on Windows and Linux, together with R CMD check.")),
-      card(card_header("Checks the app adds"),
+      div(h6("Checks the app adds"),
         tags$ul(class = "small mb-0",
           tags$li("IPE convergence: the AFT model is refitted at the reported psi; when they differ, the run is flagged as a Problem."),
           tags$li("Before a run: one row per patient or per interval, 0/1 coding, rx in [0, 1], follow-up beyond the administrative censoring time, switchers without progression, progressed non-switchers for two-stage, missing covariates."),
           tags$li("After a run: the root of Z(psi), weights, events lost to re-censoring, failed bootstrap replicates, all with OK, Check or Problem."),
           tags$li("The treatment is always recoded to an explicit 0/1, so the experimental arm never depends on the order of factor levels.")))),
-    card(card_header("Run the checks here"),
+    div(class = "mt-3",
+      h6("Run the checks here"),
       p(class = "small text-muted", "In this R session, with the installed versions of R and the packages. The quick checks take about 20 seconds; the full checks add the bootstrap intervals (1,000 replicates each) and take one to two minutes."),
       div(class = "d-flex flex-wrap gap-3 align-items-center mb-2",
         radioButtons(ns("level"), NULL, c("Quick checks" = "quick", "Full checks" = "full"), inline = TRUE),

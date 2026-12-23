@@ -99,6 +99,11 @@ test_that("settings round-trip through JSON and links open an example", {
                    list(example = "sim_subject", method = "rpsftm", autorun = TRUE, go = "analysis"))
   expect_identical(query_request(list(example = "sim_panel"))$method, "tsegest")      # first preset
   expect_identical(query_request(list(tab = "compare"))$tab, "compare")
+  expect_identical(query_request(list(tab = "simlab"))$tab, "simlab")
+  expect_identical(query_request(list(tab = "methods"))$tab, "methods")
+  expect_identical(query_request(list(tab = "guide"))$tab, "methods")          # older links
+  expect_identical(query_request(list(tab = "validation"))$tab, "methods")
+  expect_null(query_request(list(tab = "planner")))
   expect_null(query_request(list(example = "nope")))
   expect_identical(share_link(list(url_protocol = "http:", url_hostname = "127.0.0.1", url_port = "8765", url_pathname = "/"),
                               "immdef", "ipe"), "http://127.0.0.1:8765/?example=immdef&method=ipe&run=1")

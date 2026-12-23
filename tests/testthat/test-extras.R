@@ -59,8 +59,10 @@ test_that("app settings come from options or environment variables", {
   expect_match(as.character(htmltools::renderTags(introUI("intro"))$html), "Upload one row per patient", fixed = TRUE)
 })
 
-test_that("the Guide links the online version and names the team as the JSS article does", {
-  html <- as.character(htmltools::renderTags(guideUI())$html)
+test_that("Methods and references links the online version and the issues, and names the team as the JSS article does", {
+  html <- as.character(htmltools::renderTags(methodsUI())$html)
+  expect_match(html, FEEDBACK_URL, fixed = TRUE)
+  expect_match(html, 'id="val-run"', fixed = TRUE)                 # the validation checks are here now
   expect_match(html, APP_URL, fixed = TRUE)
   expect_match(html, "Treatment Switch Software Subteam, co-led by Kaifeng Lu and Ray Lin", fixed = TRUE)
 })

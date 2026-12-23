@@ -1,0 +1,43 @@
+name: Problem report
+description: A result, a message or a step in the app that looks wrong or does not work.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report this. Please do not post confidential trial data or results:
+        where possible, describe the problem with one of the bundled examples.
+  - type: input
+    id: where
+    attributes:
+      label: Where in the app
+      description: The tab and, if any, the method (for example "2. Analysis, IPCW").
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce it
+      description: >
+        The data (a bundled example if possible) and the settings. "Save settings" on the Analysis tab
+        exports them as a JSON file; you can paste its content here.
+  - type: dropdown
+    id: version_used
+    attributes:
+      label: Which version of the app
+      options:
+        - The online version
+        - Installed on my computer
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: The trtswitch version is at the top right of the app; R is shown in Learn, Methods and references.

@@ -3010,7 +3010,7 @@
       "checksum": "1a76bce4a79b11f2202cdac5f1b1bc5c"
     },
     "R/app_ui.R": {
-      "checksum": "bd30f17ff9c6a545265713466b080c1b"
+      "checksum": "812fc5a852c45ef83aa7c111d02b3af5"
     },
     "R/async.R": {
       "checksum": "7372e45a75be56a740be56b7fd30ce26"
@@ -3028,49 +3028,40 @@
       "checksum": "663c9ef43addf2eaaeaaf0d44041daf5"
     },
     "R/guide.R": {
-      "checksum": "ac6cb449d871aed886dd3bd3942fb580"
+      "checksum": "1b4c23082db1aaa163c51584c58ebe1a"
     },
     "R/help_text.R": {
-      "checksum": "508743d46361713dcd34d295303e8f9c"
+      "checksum": "efb89db483134560f541057f088b5a7e"
     },
     "R/insights.R": {
       "checksum": "8e53aa740ec788431e9ea35bbd00fdef"
     },
     "R/mod_analysis.R": {
-      "checksum": "55ef44c8063e0d03407bdd3e8ca3dd06"
+      "checksum": "eb4c6c7f13c2be7beb38bf9dbd9bd014"
     },
     "R/mod_compare.R": {
-      "checksum": "5e6dd175110233ac61d5610473237bc8"
+      "checksum": "8efefb26f0f890aae3f48f464fc8abd6"
     },
     "R/mod_data.R": {
-      "checksum": "9351a8995d59b31e92a1e6de153e600c"
+      "checksum": "283193afaed0e1e896182640f6ca44e2"
     },
     "R/mod_intro.R": {
-      "checksum": "a780d0ed02a2778c944cfe61bcd62a54"
-    },
-    "R/mod_learn.R": {
-      "checksum": "4c6fd19c9a72c3f12a6f7bb936b0c64b"
-    },
-    "R/mod_planner.R": {
-      "checksum": "e0821f93729dbfc94d461d9c46cc2f14"
+      "checksum": "78c6d2c1ea8b04028f12e57f4072aeb8"
     },
     "R/mod_simlab.R": {
       "checksum": "14fc8cfe335839751ebfa65cf41fb9f2"
     },
     "R/mod_validation.R": {
-      "checksum": "7b671d58ae82e543f4ad0b9e9acbd867"
+      "checksum": "49ecca058a40ce042040fa34cf9dc585"
     },
     "R/mod_vignettes.R": {
       "checksum": "fa736a5c52f417be8f21f77d4a025b03"
-    },
-    "R/planner.R": {
-      "checksum": "afdbe3776cd6b2d688236944da409f6c"
     },
     "R/registry.R": {
       "checksum": "25c98d76d540eb5f7fbd0d9b8bee7df2"
     },
     "R/report.R": {
-      "checksum": "9a58b319b3ba1d58988b26ec9867d191"
+      "checksum": "c08ad015d9f70cf871e1f42b7f53ed93"
     },
     "R/run_app.R": {
       "checksum": "0dde7a48b0459e8cf97dc6741ddbe0c5"
@@ -3082,7 +3073,7 @@
       "checksum": "621c36d1370927db48dc285b15e96e11"
     },
     "R/settings.R": {
-      "checksum": "45026e276a791954ead8d593c5a560d3"
+      "checksum": "fbd968f6a13942aaaa31227bab6a66e6"
     },
     "R/simlab.R": {
       "checksum": "ca3b10c46bb95f53c4a0a04fad9634a0"
@@ -3095,6 +3086,9 @@
     },
     "R/validation.R": {
       "checksum": "e6a9a414577cea6ef0307330649f9354"
+    },
+    "R/writeup.R": {
+      "checksum": "2fd89a5258ef5863c3649972b2f46d98"
     }
   },
   "users": null

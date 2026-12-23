@@ -17,7 +17,7 @@ dataUI <- function(id) {
                    if (allow_upload()) c("Bundled example" = "example", "Upload a file" = "upload", "Build from ADaM (preptdc)" = "adam")
                    else c("Bundled example" = "example", "Build from ADaM (preptdc)" = "adam")),
       if (!allow_upload()) div(class = "alert alert-light border small py-2",
-        "This public version uses the bundled data only. To analyze your own data, run the app on your computer: see the Guide tab."),
+        "This public version uses the bundled data only. To analyze your own data, run the app on your computer: see Learn, Methods and references."),
       conditionalPanel(
         sprintf("input['%s'] == 'example'", ns("source")),
         selectInput(ns("example"), "Example", choices = example_choices(), selected = "immdef"),

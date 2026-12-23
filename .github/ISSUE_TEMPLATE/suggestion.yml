@@ -1,0 +1,19 @@
+name: Suggestion
+description: An improvement, a missing feature, or an explanation that could be clearer.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your suggestion
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: How it would help
+      description: Who would use it, and for what (for example a course, a submission, a methods comparison).
+  - type: input
+    id: where
+    attributes:
+      label: Where in the app (optional)

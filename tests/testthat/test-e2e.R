@@ -1,6 +1,7 @@
 # The app in a real browser (Chrome, or Edge on Windows): the one-click
-# example, the planner, the exercises, and the public version without
-# uploads. Skipped on CRAN, under R CMD check, and where no browser is found.
+# example, the methods and results text, Methods at a glance, the validation
+# page, and the public version without uploads. Skipped on CRAN, under R CMD
+# check, and where no browser is found.
 
 skip_on_cran()
 skip_if(nzchar(Sys.getenv("_R_CHECK_PACKAGE_NAME_")), "starts R processes and a browser")
@@ -20,13 +21,17 @@ test_that("the one-click example runs in the browser and shows the reference res
   expect_match(boxes, "log-rank p < 0.001", fixed = TRUE)
   expect_true(wait_js(b, "document.querySelector('#analysis-status table')", 30))
 
-  # the planner and the exercises
-  js(b, "document.querySelector('a[data-value=\"planner\"]').click()")
-  expect_true(wait_js(b, "document.querySelector('#plan-methods table')", 30))
-  js(b, "document.querySelector('a[data-value=\"learn\"]').click()")
-  expect_true(wait_js(b, "document.querySelectorAll('#learn-tour').length === 1", 30))
-  left <- js(b, "['itt', 'interval', 'recensor'].map(function(k){return Math.round(document.getElementById('learn-open_' + k).closest('.card').getBoundingClientRect().left)})")
-  expect_length(unique(unlist(left)), 3)                               # three exercises side by side
+  # the methods and results text, written from this run
+  js(b, "document.querySelector('#analysis-tabs a[data-value=\"Report and code\"]').click()")
+  expect_true(wait_js(b, "document.querySelector('#analysis-writeup_text') !== null", 30))
+  expect_match(js(b, "document.querySelector('#analysis-writeup_text').innerText"),
+               sprintf("After adjustment with RPSFTM, the hazard ratio was %s", wu_ci(r$hr, r$lo, r$hi)), fixed = TRUE)
+  # Methods at a glance on Compare, and the checks in Learn > Methods and references
+  js(b, "document.querySelector('.navbar a[data-value=\"compare\"]').click()")
+  js(b, "document.querySelector('#cmp-ctabs a[data-value=\"Methods at a glance\"]').click()")
+  expect_true(wait_js(b, "document.querySelectorAll('.glance-table tbody tr').length === 6", 30))
+  js(b, "document.querySelector('a[data-value=\"methods\"]').click()")
+  expect_true(wait_js(b, "document.querySelector('#val-run') !== null", 30))
 })
 
 test_that("the public version offers the bundled data only", {

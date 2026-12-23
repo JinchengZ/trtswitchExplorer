@@ -77,22 +77,37 @@ analysisUI <- function(id) {
                             label_busy = "Running...", class = "btn-outline-primary"),
           div(class = "pt-3", checkboxInput(ns("sens_boot"), "Bootstrap every variant (slower)", FALSE))),
         uiOutput(ns("sens_ui"))),
-      nav_panel("summary(fit)", p(class = "small text-muted",
-        "The NICE TSD 24 reporting items that trtswitch prints for this method, in order, with the tables they refer to. The call itself is on the R code tab."),
+      nav_panel("Diagnostics",
+        uiOutput(ns("checks")),
+        h6(class = "mt-3", "summary(fit): the NICE TSD 24 reporting items"),
+        p(class = "small text-muted",
+          "The items that trtswitch prints for this method, in order, with the tables they refer to. The call itself is under Report and code.",
+          "How the app's own numbers are checked is in Learn, Methods and references."),
         uiOutput(ns("summary_ui")),
         tags$details(class = "mt-3", tags$summary(class = "small text-muted", "Show as plain text (for copying)"),
                      verbatimTextOutput(ns("summary")))),
-      nav_panel("Checks", uiOutput(ns("checks"))),
-      nav_panel("History",
-        p(class = "small text-muted", "Every run of this session. Tick runs to see them side by side, or restore the settings of a run."),
-        uiOutput(ns("history_ui"))),
-      nav_panel("R code", p(class = "small text-muted",
-        "The exact call the app ran, with the data steps. Run it in R to reproduce every number on these tabs."),
-        div(class = "d-flex gap-2 mb-2",
-            downloadButton(ns("download_code"), "Download .R", class = "btn-sm"),
-            uiOutput(ns("report_button_code"), inline = TRUE)),
+      nav_panel("Report and code",
+        card(class = "mb-3",
+          card_header(class = "d-flex justify-content-between align-items-center",
+            span("Methods and results text"),
+            tags$button(type = "button", class = "btn btn-sm btn-outline-secondary",
+                        onclick = sprintf("navigator.clipboard.writeText(document.getElementById('%s').innerText)", ns("writeup_text")),
+                        bsicons::bs_icon("clipboard"), " Copy")),
+          p(class = "small text-muted mb-2",
+            "Written from this run, for a report or an article. Replace the variable names with their descriptions, and check every sentence before use."),
+          uiOutput(ns("writeup_ui"))),
+        div(class = "d-flex flex-wrap gap-2 mb-3",
+            uiOutput(ns("writeup_dl"), inline = TRUE),
+            uiOutput(ns("report_button_code"), inline = TRUE),
+            downloadButton(ns("download_code"), "Download the R script", class = "btn-sm btn-outline-primary")),
+        h6("The R script"),
+        p(class = "small text-muted", "The exact call the app ran, with the data steps. Run it in R to reproduce every number on these tabs."),
         uiOutput(ns("share_ui")),
-        verbatimTextOutput(ns("code"))))
+        verbatimTextOutput(ns("code")),
+        accordion(class = "mt-3", open = FALSE,
+          accordion_panel("Runs in this session", icon = bsicons::bs_icon("clock-history"),
+            p(class = "small text-muted", "Every run of this session. Tick runs to see them side by side, or restore the settings of a run."),
+            uiOutput(ns("history_ui"))))))
   )
 }
 
@@ -313,7 +328,7 @@ analysisServer <- function(id, ds, request = reactiveVal(NULL), shared = reactiv
       chk <- check_inputs(prep$data, m, prep$map)
       out$checks <- chk
       if (length(chk$errors)) {
-        res(out); sens(NULL); nav_select("tabs", "Checks"); return(invisible())
+        res(out); sens(NULL); nav_select("tabs", "Diagnostics"); return(invisible())
       }
       args <- build_args(m, prep$map, sp$options)
       extra <- sp$extra %||% list()
@@ -332,7 +347,7 @@ analysisServer <- function(id, ds, request = reactiveVal(NULL), shared = reactiv
         started(NULL)
         err <- if (is_job_error(v)) v$error else if (is_job_error(v$main)) v$main$error
         if (!is.null(err)) {
-          out$error <- err; res(out); nav_select("tabs", "Checks"); return(invisible())
+          out$error <- err; res(out); nav_select("tabs", "Diagnostics"); return(invisible())
         }
         out$fit <- v$main$fit; out$warnings <- v$main$warnings; out$seconds <- v$main$seconds
         if (!is.null(v$fit0)) {
@@ -564,6 +579,28 @@ analysisServer <- function(id, ds, request = reactiveVal(NULL), shared = reactiv
     output$download_code <- downloadHandler(
       filename = function() sprintf("trtswitch_%s_%s.R", res()$method %||% "analysis", format(Sys.Date(), "%Y%m%d")),
       content = function(file) writeLines(res()$script, file))
+
+    # ---- methods and results text ----
+    wu <- reactive({ r <- res(); req(r$fit); writeup(r) })
+    output$writeup_ui <- renderUI({
+      r <- res()
+      if (is.null(r$fit)) return(p(class = "text-muted small mb-0", "Run an analysis to see the text."))
+      w <- tryCatch(wu(), error = function(e) NULL)
+      if (is.null(w)) return(div(class = "alert alert-warning small mb-0", "The text could not be written for this run."))
+      div(id = ns("writeup_text"), class = "writeup",
+          h6("Methods"), p(class = "small", w$methods),
+          h6("Results"), p(class = "small mb-0", w$results))
+    })
+    word_ok <- nzchar(system.file(package = "officer"))
+    output$writeup_dl <- renderUI({
+      req(res()$fit)
+      downloadButton(ns("download_writeup"), if (word_ok) "Download the text (Word)" else "Download the text (.txt)",
+                     class = "btn-sm btn-outline-primary")
+    })
+    output$download_writeup <- downloadHandler(
+      filename = function() sprintf("trtswitch_%s_methods_results_%s.%s", res()$method %||% "analysis",
+                                    format(Sys.Date(), "%Y%m%d"), if (word_ok) "docx" else "txt"),
+      content = function(file) if (word_ok) write_writeup_docx(file, wu()) else writeLines(writeup_plain(wu()), file))
 
     output$share_ui <- renderUI({
       d <- ds(); req(d$key, is.null(d$steps))

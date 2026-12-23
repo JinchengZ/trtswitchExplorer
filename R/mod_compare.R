@@ -170,7 +170,7 @@ compareUI <- function(id) {
   ns <- NS(id)
   layout_sidebar(
     sidebar = sidebar(
-      width = 360,
+      id = ns("side"), width = 360,
       selectInput(ns("set"), "Trial", choices = compare_choices()),
       uiOutput(ns("set_text")),
       checkboxInput(ns("boot"), "Bootstrap every method (recommended)", TRUE),
@@ -181,10 +181,15 @@ compareUI <- function(id) {
       uiOutput(ns("running_ui")),
       helpText("Each method uses its preset for these data, as on the Analysis tab; only the bootstrap settings are set here.",
                "For your data: the example's preset where there is one, otherwise the variables you mapped on the Analysis tab.")),
-    uiOutput(ns("story")),
-    card(card_header("Hazard ratios, side by side"), plotOutput(ns("plot"), height = "auto")),
-    card(card_header("Results"), tableOutput(ns("table")),
-         downloadButton(ns("download"), "Download the R script", class = "btn-sm"))
+    navset_card_tab(
+      id = ns("ctabs"),
+      nav_panel("Compare results",
+        uiOutput(ns("story")),
+        div(class = "small text-muted", "Hazard ratios, side by side"),
+        plotOutput(ns("plot"), height = "auto"),
+        tableOutput(ns("table")),
+        uiOutput(ns("download_ui"))),
+      nav_panel("Methods at a glance", methods_glance_ui()))
   )
 }
 
@@ -215,7 +220,7 @@ compareServer <- function(id, ds = reactive(NULL), shared = reactive(NULL)) {
       boot <- isTRUE(input$boot); n_boot <- as.integer(input$n_boot %||% 500); seed <- as.integer(input$seed %||% 314159)
       done <- function(v) {
         if (is_job_error(v)) showNotification(paste("The comparison stopped:", v$error), type = "error", duration = 10)
-        else res(v)
+        else { res(v); nav_select("ctabs", "Compare results") }
       }
       if (identical(input$set, "current")) {
         cu <- current()
@@ -231,17 +236,21 @@ compareServer <- function(id, ds = reactive(NULL), shared = reactive(NULL)) {
       }
     })
     observeEvent(input$cancel, runner$cancel())
+    # the table of Methods at a glance needs the full width; the controls belong to Compare results
+    observeEvent(input$ctabs, toggle_sidebar("side", open = !identical(input$ctabs, "Methods at a glance")),
+                 ignoreInit = TRUE)
     output$running_ui <- renderUI(tagList(
       if (runner$running()) div(class = "small text-muted mt-2", "Running in the background. ",
         actionLink(ns("cancel"), "Cancel", icon = icon("stop"), class = "text-danger")),
       if (!is.null(runner$note())) div(class = "small text-muted mt-2", runner$note())))
 
     output$story <- renderUI({
-      cmp <- res(); req(cmp)
-      r <- cmp$rows[is.finite(cmp$rows$hr), ]
-      s <- sprintf("ITT: %s. The adjusted hazard ratios range from %s to %s.", ci_text(cmp$itt$hr, cmp$itt$lower, cmp$itt$upper),
-                   fmt(min(r$hr)), fmt(max(r$hr)))
-      if (!is.null(cmp$truth)) s <- paste(s, sprintf("The true hazard ratio without switching is %s: every method should land near it, while ITT is diluted toward 1.", fmt(cmp$truth)))
+      cmp <- res()
+      if (is.null(cmp)) return(p(class = "text-muted small",
+        "Choose a trial and press Compare. How the six methods differ is under Methods at a glance."))
+      s <- compare_summary_text(cmp$rows, cmp$itt$hr, cmp$truth)
+      if (is.null(s)) return(div(class = "alert alert-warning small", "No method returned an estimate."))
+      if (!is.null(cmp$truth)) s <- paste(s, "Every method should land near the true hazard ratio, while ITT is diluted toward 1.")
       div(class = "alert story shadow-sm mb-3", s)
     })
 
@@ -259,6 +268,7 @@ compareServer <- function(id, ds = reactive(NULL), shared = reactive(NULL)) {
                  Flags = r$flags, Seconds = sprintf("%.1f", r$seconds), check.names = FALSE)
     }, striped = TRUE, spacing = "s")
 
+    output$download_ui <- renderUI({ req(res()); downloadButton(ns("download"), "Download the R script", class = "btn-sm btn-outline-primary") })
     output$download <- downloadHandler(
       filename = function() sprintf("trtswitch_compare_%s_%s.R", res()$set %||% "methods", format(Sys.Date(), "%Y%m%d")),
       content = function(file) writeLines(res()$script, file))

@@ -92,6 +92,12 @@ report_html <- function(r, sens = NULL) {
     h2("Before and after the adjustment"),
     img(plot_uri(estimate_plot(rows, r$truth), height = 120 + 100 * nrow(rows)), "Hazard ratios"),
     df_table(est),
+    h2("Methods and results text"),
+    p(class = "small text-muted", "Written from this run. Replace the variable names with their descriptions, and check every sentence before use."),
+    {
+      w <- tryCatch(writeup(r), error = function(e) NULL)
+      if (!is.null(w)) div(class = "writeup", h6("Methods"), p(w$methods), h6("Results"), p(w$results))
+    },
     h2("Minimum set to deliver"),
     status_table_ui(st),
     if (length(r$warnings)) div(class = "alert alert-warning small", strong("Warnings from trtswitch: "), paste(r$warnings, collapse = " | ")),

@@ -40,8 +40,9 @@ settings_preset <- function(s) {
 # a request from the URL query of the app
 query_request <- function(q) {
   if (length(q) == 0) return(NULL)
-  tabs <- c(intro = "intro", data = "data", analysis = "analysis", compare = "compare",
-            vignettes = "vignettes", guide = "guide")
+  # ?tab=guide and ?tab=validation are older links to what is now Methods and references
+  tabs <- c(intro = "intro", data = "data", analysis = "analysis", compare = "compare", simlab = "simlab",
+            vignettes = "vignettes", methods = "methods", guide = "methods", validation = "methods")
   ex <- q$example
   if (!is.null(ex) && ex %in% names(EXAMPLES)) {
     m <- q$method

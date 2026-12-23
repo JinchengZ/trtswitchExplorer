@@ -1,7 +1,7 @@
 Package: trtswitchExplorer
 Type: Package
 Title: A Shiny Front End for the 'trtswitch' Package
-Version: 0.2.1
+Version: 0.3.0
 Authors@R: c(
     person("Jincheng", "Zhou", role = c("aut", "cre"), email = "jeni.jincheng.zhou@gmail.com",
            comment = c(ORCID = "0000-0003-2641-2495")),
@@ -12,8 +12,9 @@ Description: Runs the six treatment-switching adjustments of the 'trtswitch'
     parameter estimation, simple two-stage estimation, two-stage estimation
     with g-estimation, inverse probability of censoring weights, and marginal
     structural models) on bundled examples or uploaded data, with pre-run
-    checks, plain-language summaries, sensitivity analyses, an HTML report,
-    and an exported R script that reproduces every number shown.
+    checks, plain-language summaries, sensitivity analyses, a methods and
+    results text, an HTML report, and an exported R script that reproduces
+    every number shown.
 License: GPL (>= 2)
 URL: https://github.com/JinchengZ/trtswitchExplorer, https://jinchengz.github.io/trtswitchExplorer/
 BugReports: https://github.com/JinchengZ/trtswitchExplorer/issues

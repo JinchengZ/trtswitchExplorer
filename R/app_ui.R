@@ -57,6 +57,11 @@ pre.shiny-text-output { white-space: pre-wrap; overflow-wrap: anywhere; overflow
 .hero-logo { height: 110px; float: right; margin-left: 1.5rem; filter: drop-shadow(0 4px 10px rgba(0,0,0,.25)); }
 .mini-link { display: flex; gap: .6rem; align-items: flex-start; padding: .7rem .9rem; background: #fff; border: 1px solid #e6e5e0; border-radius: .6rem; height: 100%; }
 .mini-link .bi { color: #1f5fa8; font-size: 1.2rem; margin-top: .1rem; }
+/* Methods at a glance; the methods and results text */
+.glance-table th { font-size: .8rem; color: #52514e; white-space: nowrap; }
+.glance-table td { vertical-align: top; min-width: 7rem; }
+.glance-table td:nth-child(5), .glance-table td:nth-child(6) { min-width: 14rem; }
+.writeup p { line-height: 1.55; }
 "
 
 LOGO_PATH <- "trtswitch-figures"   # resource path of trtswitch's man/figures (its logo)
@@ -83,14 +88,13 @@ app_ui <- function(request = NULL) {
     nav_panel("1. Data", value = "data", icon = bsicons::bs_icon("database"), dataUI("data")),
     nav_panel("2. Analysis", value = "analysis", icon = bsicons::bs_icon("sliders"), analysisUI("analysis")),
     nav_panel("3. Compare", value = "compare", icon = bsicons::bs_icon("bar-chart-steps"), compareUI("cmp")),
-    nav_panel("Simulation lab", value = "simlab", icon = bsicons::bs_icon("dice-5"), simlabUI("sim")),
-    nav_panel("SAP planner", value = "planner", icon = bsicons::bs_icon("clipboard2-check"), plannerUI("plan")),
     nav_menu("Learn", icon = bsicons::bs_icon("mortarboard"),
-      nav_panel("Exercises", value = "learn", icon = bsicons::bs_icon("pencil-square"), learnUI("learn")),
+      nav_panel("Simulation lab", value = "simlab", icon = bsicons::bs_icon("dice-5"), simlabUI("sim")),
       nav_panel("Vignettes", value = "vignettes", icon = bsicons::bs_icon("journal-text"), vignetteUI("vig")),
-      nav_panel("Guide and references", value = "guide", icon = bsicons::bs_icon("compass"), guideUI())),
-    nav_panel("Validation", value = "validation", icon = bsicons::bs_icon("shield-check"), validationUI("val")),
+      nav_panel("Methods and references", value = "methods", icon = bsicons::bs_icon("compass"), methodsUI("val"))),
     nav_spacer(),
+    nav_item(tags$a(class = "nav-link", href = FEEDBACK_URL, target = "_blank", title = "Report a problem or suggest an improvement (GitHub issues)",
+                    bsicons::bs_icon("chat-left-text"), " Feedback")),
     nav_item(span(class = "small text-light opacity-75",
                   if (course_mode()) span(class = "badge text-bg-warning me-2", "Course mode"),
                   sprintf("trtswitch %s", utils::packageVersion("trtswitch"))))
@@ -99,22 +103,19 @@ app_ui <- function(request = NULL) {
 
 app_server <- function(input, output, session) {
   # One channel for "load this, open that": set by the Start here, Data,
-  # Analysis, SAP planner, Learn and Vignettes tabs and by the URL; read by the
-  # Data tab (example, source) and the Analysis tab (method, settings,
-  # autorun). `go` opens a tab; `tab` only opens a tab.
+  # Analysis and Vignettes tabs and by the URL; read by the Data tab (example,
+  # source) and the Analysis tab (method, settings, autorun). `go` opens a tab;
+  # `tab` only opens a tab.
   load_request <- reactiveVal(NULL)
   shared_map <- reactiveVal(NULL)       # the variables mapped on the Analysis tab, for Compare
   forward <- function(r) {
     if (is.null(r)) return()
-    if (isTRUE(r$tour)) { learn$start_tour(); return() }
     if (!is.null(r$tab)) nav_select("nav", r$tab) else load_request(r)
   }
   intro_request <- introServer("intro")
   observeEvent(intro_request(), forward(intro_request()))
   vig_request <- vignetteServer("vig")
   observeEvent(vig_request(), forward(utils::modifyList(vig_request(), list(go = "analysis"))))
-  learn <- learnServer("learn")
-  observeEvent(learn$request(), forward(learn$request()))
   observeEvent(load_request(), {
     g <- load_request()$go
     if (!is.null(g)) nav_select("nav", g)
@@ -128,6 +129,5 @@ app_server <- function(input, output, session) {
   analysisServer("analysis", ds, load_request, shared_map)
   compareServer("cmp", ds, shared_map)
   simlabServer("sim")
-  plannerServer("plan", load_request)
   validationServer("val")
 }

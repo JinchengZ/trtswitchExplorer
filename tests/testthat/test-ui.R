@@ -1,10 +1,16 @@
 test_that("the full UI builds and renders to HTML", {
   rt <- htmltools::renderTags(app_ui())
   html <- rt$html
-  for (tab in c("Start here", "1. Data", "2. Analysis", "3. Compare", "Simulation lab", "SAP planner", "Exercises", "Validation", "Vignettes", "Guide and references", "Run analysis",
+  for (tab in c("Start here", "1. Data", "2. Analysis", "3. Compare", "Learn", "Simulation lab", "Vignettes", "Methods and references",
+                "Methods at a glance", "Compare results", "Diagnostics", "Report and code", "Methods and results text",
+                "How the numbers are checked", "Feedback", "Run analysis",
                 "trtswitch explorer", "Try it in one click", "Build from ADaM", "Prepare the data", "Sensitivity",
                 "Save settings"))
     expect_match(html, tab, fixed = TRUE)
+  # one place for each function: seven pages, five items on the navbar
+  nav <- unique(regmatches(html, gregexpr('data-value="[a-z]+"', html))[[1]])
+  expect_identical(sub('data-value="([a-z]+)"', "\\1", nav), c("intro", "data", "analysis", "compare", "simlab", "vignettes", "methods"))
+  for (gone in c("SAP planner", "Exercises", "four groups of questions")) expect_false(grepl(gone, html, fixed = TRUE), info = gone)
   # long lines in summary(fit) and the script wrap instead of scrolling sideways
   expect_match(paste(rt$head, html), "white-space: pre-wrap", fixed = TRUE)
 })
@@ -41,6 +47,9 @@ for (k in names(EXAMPLES)) for (m in names(EXAMPLES[[k]]$presets)) local({
       # vignette examples keep the vignettes' own boot = FALSE
       if (!identical(pr$options$boot, FALSE)) expect_identical(r$fit$hr_CI_type, "bootstrap")
       expect_true(nchar(output$summary) > 100)
+      # the methods and results text, written from this run
+      expect_match(output$writeup_ui$html, sprintf("After adjustment with %s, the hazard ratio was %s", WRITEUP_ABBR[[meth]],
+                                                   wu_ci(r$fit$hr, r$fit$hr_CI[1], r$fit$hr_CI[2])), fixed = TRUE)
     })
   })
 })
