@@ -8,8 +8,10 @@ treatment-switching methods (RPSFTM, IPE, simple two-stage, two-stage with g-est
 MSM) on bundled examples, uploaded data or ADaM data, with the decisions that change the result
 exposed as options, and an exported R script that reproduces every number the app shows.
 
-**Try it online:** [the app on Posit Connect Cloud](https://01a29ff4-3a53-7fbc-4155-1ec08bfd3fcb.share.connect.posit.cloud/),
-with the bundled data only. To analyze your own data, run it on your computer (below).
+**Try it online:** [the app on Posit Connect Cloud](https://jinchengz-trtswitchexplorer.share.connect.posit.cloud/),
+with the bundled examples or your own data. Uploaded files go only to your session on the Posit
+Connect Cloud server and are deleted when it ends; to keep the data on your computer, run the app
+locally (below).
 
 Status: version 0.3.0 (December 2026). For exploration and teaching. Analyses for a deliverable
 should be run from the exported script in a qualified environment.
@@ -97,7 +99,7 @@ issues of this repository.
 
 Also on the Analysis tab: key or all options, every other trtswitch argument for experts, and
 PNG/SVG/PDF and CSV/Word downloads; on the Data tab, a CSV template and data dictionary for each
-method. A public deployment can switch uploads off, and a course mode caps the bootstrap.
+method. A deployment can switch uploads off, and a course mode caps the bootstrap.
 
 ## Design decisions
 

@@ -28,9 +28,8 @@ dataUI <- function(id) {
         fileInput(ns("file"), "File (csv, txt, xlsx, sas7bdat, xpt, rds)",
                   accept = c(".csv", ".txt", ".xlsx", ".xls", ".sas7bdat", ".xpt", ".rds")),
         helpText("One row per patient for RPSFTM, IPE and simple two-stage; one row per patient",
-                 "per interval (tstart, tstop) for two-stage g-estimation, IPCW and MSM.",
-                 "The file goes only to the R session that serves the app; Shiny keeps it in a temporary folder",
-                 "while the session is open and deletes it when the session ends."),
+                 "per interval (tstart, tstop) for two-stage g-estimation, IPCW and MSM."),
+        upload_note(),
         templateUI(ns)),
       conditionalPanel(
         sprintf("input['%s'] == 'adam'", ns("source")),
@@ -40,7 +39,8 @@ dataUI <- function(id) {
         if (allow_upload()) conditionalPanel(
           sprintf("input['%s'] == 'upload'", ns("adam_src")),
           fileInput(ns("adsl_file"), "ADSL: one row per patient, with the dates"),
-          fileInput(ns("adtdc_file"), "Time-dependent covariates: ID, PARAMCD, ADT, AVAL")),
+          fileInput(ns("adtdc_file"), "Time-dependent covariates: ID, PARAMCD, ADT, AVAL"),
+          upload_note()),
         tags$details(class = "mb-2", tags$summary(class = "small", "Variable names"),
                      div(class = "row row-cols-2 g-1 small", lapply(pv, function(x) div(class = "col", x)))),
         checkboxInput(ns("adam_nodup"), "Keep only the rows where a covariate changes (nodup)", TRUE),

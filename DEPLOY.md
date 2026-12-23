@@ -7,7 +7,7 @@ How the app is published, and the settings for running it elsewhere.
 | Part | Where | Who sees it |
 |---|---|---|
 | Code | a public repository, `github.com/JinchengZ/trtswitchExplorer`, linked both ways with `github.com/kaifenglu/trtswitch` | everyone |
-| Online demo | Posit Connect Cloud, deployed from the repository and republished on every push; bundled data only (uploads off) | everyone with the link |
+| Online demo | Posit Connect Cloud, deployed from the repository and republished on every push; bundled examples and uploads, with a note on where uploaded data go | everyone with the link |
 | Install | `pak::pak("JinchengZ/trtswitchExplorer")`, or binaries from `jinchengz.r-universe.dev` (no build tools needed) | users, course participants |
 | Documentation | a pkgdown site on GitHub Pages, `jinchengz.github.io/trtswitchExplorer` | everyone |
 | Real trial data | the app run on the user's own computer, or on an approved internal server | the study team |
@@ -37,7 +37,8 @@ Section workstream); GitHub redirects a transferred repository, so the links kee
    branch). Turn on GitHub Pages once: Settings, Pages, branch `gh-pages`.
 4. **Connect Cloud**: sign in at https://connect.posit.cloud with GitHub, Publish, Shiny, the
    repository and branch `main`, primary file `app.R`. Under Variables set
-   `TRTSWITCH_APP_ALLOW_UPLOAD=false` and `TRTSWITCH_APP_DAEMONS=1`. The free plan publishes public
+   `TRTSWITCH_APP_DAEMONS=1` (and `TRTSWITCH_APP_ALLOW_UPLOAD=false` for a version with the bundled
+   data only). The free plan publishes public
    content from public repositories and republishes on every push. It installs the package
    versions recorded in `manifest.json`; regenerate it with `dev/update_manifest.R` when the app
    uses another package, needs a newer version of one, or gains a file in `R/`
@@ -102,7 +103,9 @@ compiled bootstrap does not respond to an interrupt. Only the cancelled job is a
 * The app keeps the data in memory and sends it to its background processes in memory; it writes
   no copy to disk (downloads are written to a temporary file and streamed).
 * Whether a server, its logs and its backups are approved for trial data is a separate decision.
-  The public demo has uploads switched off.
+  The online version accepts uploads; beside every upload field it says where the file goes and
+  that users can run the app locally instead. `TRTSWITCH_APP_ALLOW_UPLOAD=false` removes the
+  upload fields.
 
 ## Internal hosting (Posit Connect) and Docker
 

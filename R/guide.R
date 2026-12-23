@@ -2,8 +2,8 @@
 # glossary, the validation checks, the references, how to cite and how to run
 # the app on your own computer; and the Methods at a glance table of 3. Compare.
 
-# the public version on Posit Connect Cloud (bundled data only)
-APP_URL <- "https://01a29ff4-3a53-7fbc-4155-1ec08bfd3fcb.share.connect.posit.cloud/"
+# the online version on Posit Connect Cloud
+APP_URL <- "https://jinchengz-trtswitchexplorer.share.connect.posit.cloud/"
 
 REFERENCES <- list(
   "Methods" = c(
@@ -98,7 +98,7 @@ methodsUI <- function(validation_id = "val") {
           " R package (CRAN), developed and maintained by Kaifeng Lu within the ASA Biopharmaceutical Section (BIOP) Treatment Switch Software Subteam, co-led by Kaifeng Lu and Ray Lin."),
         p(class = "small mb-1", strong("Cite trtswitch: ")), p(class = "small", cite_text()),
         h6("Online version"),
-        p(class = "small", "With the bundled data only: ", a(APP_URL, href = APP_URL, target = "_blank"), "."),
+        p(class = "small", a(APP_URL, href = APP_URL, target = "_blank"), ". Uploaded files stay in your session on the server and are deleted when it ends."),
         h6("Run the app on your computer"),
         p(class = "small mb-1", "Your data then stay on your computer. In R 4.6 or later:"),
         tags$pre(class = "small", 'install.packages("pak")\npak::pak("JinchengZ/trtswitchExplorer")\ntrtswitchExplorer::run_app()'),

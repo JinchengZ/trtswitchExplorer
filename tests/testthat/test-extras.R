@@ -55,7 +55,11 @@ test_that("app settings come from options or environment variables", {
   expect_false(grepl("upload the same file first", as.character(htmltools::renderTags(analysisUI("analysis"))$html), fixed = TRUE))
   # and the local version keeps them
   options(trtswitch_app.allow_upload = TRUE)
-  expect_match(as.character(htmltools::renderTags(dataUI("data"))$html), 'id="data-file"', fixed = TRUE)
+  local_html <- as.character(htmltools::renderTags(dataUI("data"))$html)
+  expect_match(local_html, 'id="data-file"', fixed = TRUE)
+  # beside each upload field: where the data go, and the alternative of running the app locally
+  expect_identical(lengths(regmatches(local_html, gregexpr("Posit Connect Cloud server", local_html, fixed = TRUE))), 2L)
+  expect_match(local_html, "run the app locally", fixed = TRUE)
   expect_match(as.character(htmltools::renderTags(introUI("intro"))$html), "Upload one row per patient", fixed = TRUE)
 })
 

@@ -13,6 +13,12 @@ app_setting <- function(name, default) {
   e
 }
 allow_upload <- function() isTRUE(app_setting("allow_upload", TRUE))
+
+# where uploaded data go, beside every upload field
+UPLOAD_NOTE <- paste(
+  "Uploaded files stay in your session (online, on a Posit Connect Cloud server) and are deleted when it ends.",
+  "To keep your data on your computer, run the app locally (see Learn, Methods and references).")
+upload_note <- function() div(class = "form-text small mb-2", bsicons::bs_icon("shield-lock", class = "me-1"), UPLOAD_NOTE)
 course_mode <- function() isTRUE(app_setting("course_mode", FALSE))
 COURSE_N_BOOT <- 200L
 COURSE_MAX_BOOT <- 500L

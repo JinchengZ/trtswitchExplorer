@@ -3007,7 +3007,7 @@
       "checksum": "69bedeb616879d5c94da0cf6547a3e1d"
     },
     "R/analysis_extras.R": {
-      "checksum": "1a76bce4a79b11f2202cdac5f1b1bc5c"
+      "checksum": "1fb10755819dc8dbcaa2c54ea5a718ba"
     },
     "R/app_ui.R": {
       "checksum": "812fc5a852c45ef83aa7c111d02b3af5"
@@ -3028,7 +3028,7 @@
       "checksum": "663c9ef43addf2eaaeaaf0d44041daf5"
     },
     "R/guide.R": {
-      "checksum": "1b4c23082db1aaa163c51584c58ebe1a"
+      "checksum": "6e28eb0b6610437c78736cef2b19bb68"
     },
     "R/help_text.R": {
       "checksum": "efb89db483134560f541057f088b5a7e"
@@ -3043,10 +3043,10 @@
       "checksum": "8efefb26f0f890aae3f48f464fc8abd6"
     },
     "R/mod_data.R": {
-      "checksum": "283193afaed0e1e896182640f6ca44e2"
+      "checksum": "60bc6b48f4486112bbeb778801704f79"
     },
     "R/mod_intro.R": {
-      "checksum": "78c6d2c1ea8b04028f12e57f4072aeb8"
+      "checksum": "487c8b7cb58e6f878cd826d40f616a8e"
     },
     "R/mod_simlab.R": {
       "checksum": "14fc8cfe335839751ebfa65cf41fb9f2"

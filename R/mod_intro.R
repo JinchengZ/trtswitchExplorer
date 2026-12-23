@@ -25,6 +25,10 @@ step_box <- function(n, title, text) {
       div(class = "small text-muted", text))
 }
 
+# the title and description of trtswitch, as on CRAN
+trtswitch_title <- function() utils::packageDescription("trtswitch")$Title %||% "Treatment Switching"
+trtswitch_description <- function() gsub("\\s+", " ", utils::packageDescription("trtswitch")$Description %||% "")
+
 # the first example (not a vignette example) with a preset for the method
 first_example_for <- function(method) {
   keys <- names(Filter(function(e) is.null(e$vignette) && !is.null(e$presets[[method]]), EXAMPLES))
@@ -43,8 +47,9 @@ introUI <- function(id) {
   tagList(
     div(class = "hero mb-4 clearfix",
       logo_img(110, class = "hero-logo"),
-      h1("Adjust survival for treatment switching"),
-      p("A front end for the trtswitch R package: the six methods, the decisions that change the result,",
+      h1(trtswitch_title()),
+      p(trtswitch_description()),
+      p(class = "mt-2", "A front end for the trtswitch R package: the six methods, the decisions that change the result,",
         "and an R script that reproduces every number you see."),
       div(class = "mt-3 d-flex flex-wrap gap-3 align-items-center small",
           actionButton(ns("tour"), "Take the 1-minute tour", icon = icon("route"), class = "btn-light btn-sm"),
@@ -80,7 +85,7 @@ introUI <- function(id) {
     p(class = "small text-muted mt-3",
       "For exploration and teaching. Every number comes from trtswitch and can be reproduced from the exported script;",
       "analyses for a deliverable should be run from that script in a qualified environment.",
-      if (allow_upload()) "Uploaded files go only to the R session that serves the app, and Shiny deletes them when the session ends."
+      if (allow_upload()) "Uploaded files stay in your session and are deleted when it ends; to keep your data on your computer, run the app locally."
       else "This public version does not accept uploaded data."))
 }
 
