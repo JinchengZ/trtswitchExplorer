@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">trtswitchExplorer</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -72,7 +72,7 @@
 <span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin main</span></code></pre></div>
 </li>
 <li><p><strong>GitHub Actions</strong> then run by themselves: <code>R-tests.yaml</code> (the tests, including the browser tests, and R CMD check, on Ubuntu and Windows) and <code>pkgdown.yaml</code> (the site, to the <code>gh-pages</code> branch). Turn on GitHub Pages once: Settings, Pages, branch <code>gh-pages</code>.</p></li>
-<li><p><strong>Connect Cloud</strong>: sign in at <a href="https://connect.posit.cloud" class="external-link uri">https://connect.posit.cloud</a> with GitHub, Publish, Shiny, the repository and branch <code>main</code>, primary file <code>app.R</code>. Under Variables set <code>TRTSWITCH_APP_ALLOW_UPLOAD=false</code> and <code>TRTSWITCH_APP_DAEMONS=1</code>. The free plan publishes public content from public repositories and republishes on every push. It installs the package versions recorded in <code>manifest.json</code>; regenerate it with <code>dev/update_manifest.R</code> when the app uses another package, needs a newer version of one, or gains a file in <code>R/</code> (<code>tests/testthat/test-deploy.R</code> fails when it is out of date). The address of the app is in <code>_pkgdown.yml</code>, the README and the Guide tab (<code>APP_URL</code> in <code>R/guide.R</code>); also put it in the repository’s website field.</p></li>
+<li><p><strong>Connect Cloud</strong>: sign in at <a href="https://connect.posit.cloud" class="external-link uri">https://connect.posit.cloud</a> with GitHub, Publish, Shiny, the repository and branch <code>main</code>, primary file <code>app.R</code>. Under Variables set <code>TRTSWITCH_APP_ALLOW_UPLOAD=false</code> and <code>TRTSWITCH_APP_DAEMONS=1</code>. The free plan publishes public content from public repositories and republishes on every push. It installs the package versions recorded in <code>manifest.json</code>; regenerate it with <code>dev/update_manifest.R</code> when the app uses another package, needs a newer version of one, or gains a file in <code>R/</code> (<code>tests/testthat/test-deploy.R</code> fails when it is out of date). The address of the app is in <code>_pkgdown.yml</code>, the README and Methods and references (<code>APP_URL</code> in <code>R/guide.R</code>); also put it in the repository’s website field.</p></li>
 <li>
 <p><strong>r-universe</strong> (binaries for Windows, macOS and Linux): create the repository <code>JinchengZ/JinchengZ.r-universe.dev</code> with one file, <code>packages.json</code>:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="ot">[</span><span class="fu">{</span><span class="dt">"package"</span><span class="fu">:</span> <span class="st">"trtswitchExplorer"</span><span class="fu">,</span> <span class="dt">"url"</span><span class="fu">:</span> <span class="st">"https://github.com/JinchengZ/trtswitchExplorer"</span><span class="fu">}</span><span class="ot">]</span></span></code></pre></div>
@@ -84,11 +84,11 @@
 <div class="section level2">
 <h2 id="for-a-short-course">For a short course<a class="anchor" aria-label="anchor" href="#for-a-short-course"></a></h2>
 <ul><li>
-<strong>Main route: local install</strong>, one line, checked beforehand with the Validation tab (quick checks, 20 s). The data and the runs stay on the participant’s laptop.</li>
+<strong>Main route: local install</strong>, one line, checked beforehand with Learn &gt; Methods and references &gt; How the numbers are checked (quick checks, 20 s). The data and the runs stay on the participant’s laptop.</li>
 <li>
 <strong>Back-up: the online demo</strong> in course mode (<code>TRTSWITCH_APP_COURSE_MODE=true</code>: at most 500 bootstrap replicates, 200 by default). On a free plan, 30 or more participants running at the same time will queue; a paid plan or local installs avoid that.</li>
 <li>
-<strong>Links for the slides</strong>: <code>?example=sim_subject&amp;method=rpsftm&amp;run=1</code> opens an example and runs it; <code>?tab=simlab</code>, <code>?tab=planner</code>, <code>?tab=learn</code> open a tab. Each exercise of the Learn tab opens the app with its own data and settings.</li>
+<strong>Links for the slides</strong>: <code>?example=sim_subject&amp;method=rpsftm&amp;run=1</code> opens an example and runs it; <code>?tab=compare</code>, <code>?tab=simlab</code>, <code>?tab=methods</code> open a tab.</li>
 </ul></div>
 <div class="section level2">
 <h2 id="settings">Settings<a class="anchor" aria-label="anchor" href="#settings"></a></h2>

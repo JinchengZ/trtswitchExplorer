@@ -13,13 +13,13 @@ Source:
 [`DESCRIPTION`](https://github.com/JinchengZ/trtswitchExplorer/blob/main/DESCRIPTION)
 
 Zhou J, Lu K (2026). *trtswitchExplorer: A Shiny Front End for the
-'trtswitch' Package*. R package version 0.2.1,
+'trtswitch' Package*. R package version 0.3.0,
 <https://github.com/JinchengZ/trtswitchExplorer>.
 
     @Manual{,
       title = {trtswitchExplorer: A Shiny Front End for the 'trtswitch' Package},
       author = {Jincheng Zhou and Kaifeng Lu},
       year = {2026},
-      note = {R package version 0.2.1},
+      note = {R package version 0.3.0},
       url = {https://github.com/JinchengZ/trtswitchExplorer},
     }

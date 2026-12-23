@@ -49,9 +49,9 @@ transferred repository, so the links keep working.
     regenerate it with `dev/update_manifest.R` when the app uses another
     package, needs a newer version of one, or gains a file in `R/`
     (`tests/testthat/test-deploy.R` fails when it is out of date). The
-    address of the app is in `_pkgdown.yml`, the README and the Guide
-    tab (`APP_URL` in `R/guide.R`); also put it in the repository’s
-    website field.
+    address of the app is in `_pkgdown.yml`, the README and Methods and
+    references (`APP_URL` in `R/guide.R`); also put it in the
+    repository’s website field.
 
 5.  **r-universe** (binaries for Windows, macOS and Linux): create the
     repository `JinchengZ/JinchengZ.r-universe.dev` with one file,
@@ -74,17 +74,16 @@ transferred repository, so the links keep working.
 
 ## For a short course
 
-- **Main route: local install**, one line, checked beforehand with the
-  Validation tab (quick checks, 20 s). The data and the runs stay on the
-  participant’s laptop.
+- **Main route: local install**, one line, checked beforehand with Learn
+  \> Methods and references \> How the numbers are checked (quick
+  checks, 20 s). The data and the runs stay on the participant’s laptop.
 - **Back-up: the online demo** in course mode
   (`TRTSWITCH_APP_COURSE_MODE=true`: at most 500 bootstrap replicates,
   200 by default). On a free plan, 30 or more participants running at
   the same time will queue; a paid plan or local installs avoid that.
 - **Links for the slides**: `?example=sim_subject&method=rpsftm&run=1`
-  opens an example and runs it; `?tab=simlab`, `?tab=planner`,
-  `?tab=learn` open a tab. Each exercise of the Learn tab opens the app
-  with its own data and settings.
+  opens an example and runs it; `?tab=compare`, `?tab=simlab`,
+  `?tab=methods` open a tab.
 
 ## Settings
 

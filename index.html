@@ -10,8 +10,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="trtswitch explorer">
-<meta name="description" content="Runs the six treatment-switching adjustments of the trtswitch package (rank preserving structural failure time models, iterative parameter estimation, simple two-stage estimation, two-stage estimation with g-estimation, inverse probability of censoring weights, and marginal structural models) on bundled examples or uploaded data, with pre-run checks, plain-language summaries, sensitivity analyses, an HTML report, and an exported R script that reproduces every number shown.">
-<meta property="og:description" content="Runs the six treatment-switching adjustments of the trtswitch package (rank preserving structural failure time models, iterative parameter estimation, simple two-stage estimation, two-stage estimation with g-estimation, inverse probability of censoring weights, and marginal structural models) on bundled examples or uploaded data, with pre-run checks, plain-language summaries, sensitivity analyses, an HTML report, and an exported R script that reproduces every number shown.">
+<meta name="description" content="Runs the six treatment-switching adjustments of the trtswitch package (rank preserving structural failure time models, iterative parameter estimation, simple two-stage estimation, two-stage estimation with g-estimation, inverse probability of censoring weights, and marginal structural models) on bundled examples or uploaded data, with pre-run checks, plain-language summaries, sensitivity analyses, a methods and results text, an HTML report, and an exported R script that reproduces every number shown.">
+<meta property="og:description" content="Runs the six treatment-switching adjustments of the trtswitch package (rank preserving structural failure time models, iterative parameter estimation, simple two-stage estimation, two-stage estimation with g-estimation, inverse probability of censoring weights, and marginal structural models) on bundled examples or uploaded data, with pre-run checks, plain-language summaries, sensitivity analyses, a methods and results text, an HTML report, and an exported R script that reproduces every number shown.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">trtswitchExplorer</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,7 @@
 <p><a href="https://github.com/JinchengZ/trtswitchExplorer/actions/workflows/R-tests.yaml" class="external-link"><img src="https://github.com/JinchengZ/trtswitchExplorer/actions/workflows/R-tests.yaml/badge.svg" alt="R tests"></a> <a href="https://cran.r-project.org/package=trtswitch" class="external-link"><img src="https://www.r-pkg.org/badges/version/trtswitch" alt="trtswitch on CRAN"></a></p>
 <p>A Shiny front end for the <a href="https://kaifenglu.github.io/trtswitch/" class="external-link">trtswitch</a> R package: the six treatment-switching methods (RPSFTM, IPE, simple two-stage, two-stage with g-estimation, IPCW, MSM) on bundled examples, uploaded data or ADaM data, with the decisions that change the result exposed as options, and an exported R script that reproduces every number the app shows.</p>
 <p><strong>Try it online:</strong> <a href="https://01a29ff4-3a53-7fbc-4155-1ec08bfd3fcb.share.connect.posit.cloud/" class="external-link">the app on Posit Connect Cloud</a>, with the bundled data only. To analyze your own data, run it on your computer (below).</p>
-<p>Status: version 0.2.1 (December 2026). For exploration and teaching. Analyses for a deliverable should be run from the exported script in a qualified environment.</p>
+<p>Status: version 0.3.0 (December 2026). For exploration and teaching. Analyses for a deliverable should be run from the exported script in a qualified environment.</p>
 <div class="section level2">
 <h2 id="run">Run<a class="anchor" aria-label="anchor" href="#run"></a>
 </h2>
@@ -64,47 +64,51 @@
 <div class="section level2">
 <h2 id="what-the-app-does">What the app does<a class="anchor" aria-label="anchor" href="#what-the-app-does"></a>
 </h2>
+<p>The navbar follows the work: <strong>Start here</strong>, <strong>1. Data</strong>, <strong>2. Analysis</strong>, <strong>3. Compare</strong>, and a <strong>Learn</strong> menu (Simulation lab, Vignettes, Methods and references). <strong>Feedback</strong> opens the GitHub issues of this repository.</p>
 <ol start="0" style="list-style-type: decimal">
 <li>
-<strong>Start here.</strong> Four ways in: a one-click example (a simulated trial with a known answer; RPSFTM runs with the bootstrap and shows the result beside ITT and the truth), your own data, a method (what it needs, opened with an example), and the comparison of the six methods. How the app works in four steps, what each method needs, and the three decisions that change the result.</li>
+<strong>Start here.</strong> Four ways in: a one-click example (a simulated trial with a known answer; RPSFTM runs with the bootstrap and shows the result beside ITT and the truth), your own data, a method (what it needs, opened with an example), and the comparison of the six methods. How the app works in four steps, and a one-minute tour.</li>
 <li>
 <strong>Data.</strong> A bundled example, an uploaded file (csv, txt, xlsx, sas7bdat, xpt, rds), or ADaM: ADSL with the dates and a time-dependent covariate file, turned into counting-process data by <code><a href="https://kaifenglu.github.io/trtswitch/reference/preptdc.html" class="external-link">trtswitch::preptdc()</a></code> (the adsl and adtdc shipped with trtswitch are bundled).
 <ul>
 <li>
-<strong>What these data support</strong>: the format detected, the four screening questions answered where the data can answer them (switching by arm, a secondary baseline, covariates that change over time; the common treatment effect is left as a judgement), and each method marked Ready, Check variables or Reshape first, with the reason and an Analyze button.</li>
+<strong>What these data support</strong>: the format detected, the screening questions answered where the data can answer them (switching by arm, a secondary baseline, covariates that change over time; the common treatment effect is left as a judgement), and each method marked Ready, Check variables or Reshape first, with the reason and an Analyze button.</li>
 <li>
-<strong>Prepare the data</strong>: rx from the switch time (one-way and two-way switching); the administrative censoring time C from dates (data cut-off minus randomization + 1 day, in days, weeks, months or years); one row per patient from the intervals, with covariates at the secondary baseline; the secondary baseline at the switch for patients who switched without, or before, progression (the recode of the tsesimp vignette). Each step is added to the data code of the script.</li>
+<strong>Prepare the data</strong>: rx from the switch time (one-way and two-way switching); the administrative censoring time C from dates (data cut-off minus randomization + 1 day, in days, weeks, months or years); the secondary baseline at the switch for patients who switched without, or before, progression (the recode of the tsesimp vignette), then one row per patient from the intervals, with covariates at the secondary baseline. Each step is added to the data code of the script.</li>
 <li>Examples: <code>immdef</code>; <code>tsegestsim</code> (seed 2000), one row per patient and counting-process, with the true hazard ratio (0.558); <code>shilong</code> (SHIVA01, two-way switching); <code>adam</code> (adsl + adtdc through preptdc, switching in both arms); and eight examples from the trtswitch vignettes.</li>
 </ul>
 </li>
 <li>
-<strong>Analysis.</strong> Choose the method (the menu says which methods the data support), map the columns (checked as you map), set the options, and run. Runs go to background R processes, so the app stays responsive during a long bootstrap, and <strong>Cancel</strong> stops a run at once.
+<strong>Analysis.</strong> Choose the method (the menu says which methods the data support), map the columns (checked as you map), set the options, and run. Runs go to background R processes, so the app stays responsive during a long bootstrap, and <strong>Cancel</strong> stops a run at once. Five tabs:
 <ul>
-<li>a plain-language summary; a before/after plot (ITT, adjusted, without re-censoring, the truth); the estimates with psi and e^psi; the minimum set to deliver marked OK, Check or Problem;</li>
 <li>
-<strong>IPE convergence</strong>: the app refits the AFT model at the reported psi and flags the run when the two differ (trtswitch reports <code>fail = FALSE</code> for the SHIVA01 example of the ipe vignette);</li>
-<li>what the adjustment did to the curves; every plot of <code>plot(fit)</code>; <code>summary(fit)</code> formatted;</li>
+<strong>Estimates</strong>: a plain-language summary, a before/after plot (ITT, adjusted, without re-censoring, the truth), the estimates, and the minimum set to deliver marked OK, Check or Problem (including the <strong>IPE convergence</strong> check: the app refits the AFT model at the reported psi, since trtswitch reports <code>fail = FALSE</code> for the SHIVA01 example of the ipe vignette);</li>
 <li>
-<strong>Sensitivity</strong>: the analysis as run, then with one setting changed at a time (the g-estimation test, the AFT distribution, the switching model, stabilized or truncated weights, re-censoring), as a forest plot and a table; without the bootstrap by default, so it takes seconds;</li>
+<strong>Plots</strong>: what the adjustment did to the curves, the bootstrap distribution, a proportional-hazards test of the adjusted analysis, and every plot of <code>plot(fit)</code>;</li>
 <li>
-<strong>Report</strong>: one self-contained HTML file (no pandoc): summary, plots, tables, flags, <code>summary(fit)</code>, sensitivity analyses if run, the script and the session information;</li>
+<strong>Sensitivity</strong>: the analysis as run, then with one setting changed at a time (the g-estimation test, the AFT distribution, a smaller effect in control-arm switchers, the switching model, stabilized or truncated weights, re-censoring), as a forest plot and a table;</li>
 <li>
-<strong>Settings</strong>: save the data source, method, variables and options as JSON, and load them again; a link (<code>?example=sim_subject&amp;method=rpsftm&amp;run=1</code>) opens an example with a method and runs it;</li>
-<li>pre-run checks and the R script, which runs the same call with the same arguments.</li>
+<strong>Diagnostics</strong>: the checks before and after the run, and <code>summary(fit)</code> formatted (the NICE TSD 24 reporting items);</li>
+<li>
+<strong>Report and code</strong>: a <strong>methods and results text</strong> written from the run (the method and its settings as trtswitch used them, the interval, the software versions; the ITT and adjusted hazard ratios, psi and the time ratio, the result without re-censoring, events lost to re-censoring, the weights), to copy or download as Word; one self-contained HTML report; the R script, which runs the same call with the same arguments; and the runs of the session, side by side or restored.</li>
+<li>Settings: save the data source, method, variables and options as JSON, and load them again; a link (<code>?example=sim_subject&amp;method=rpsftm&amp;run=1</code>) opens an example with a method and runs it.</li>
 </ul>
 </li>
 <li>
-<strong>Compare methods.</strong> The applicable methods on one trial, side by side, each from its preset, with the same bootstrap settings: tsegestsim (all six, with the truth), SHIVA01, immdef, or <strong>your data</strong>, with the variables mapped on the Analysis tab. Runs in the background.</li>
+<strong>Compare.</strong> <strong>Compare results</strong>: the applicable methods on one trial, side by side, each from its preset, with the same bootstrap settings: tsegestsim (all six, with the truth), SHIVA01, immdef, or <strong>your data</strong>, with the variables mapped on the Analysis tab, and one sentence that sums them up. <strong>Methods at a glance</strong>: how the six methods differ (approach, data, required arguments, what each rests on, when it fits, the sensitivity analyses the app runs).</li>
 <li>
-<strong>Simulation lab.</strong> Trials generated by trtswitch with a known answer: one trial with every method beside ITT and the truth; repeated trials with the bias, spread and coverage of each method; and trtswitch’s own study of re-censoring rules (<code>recensor_sim_rpsftm()</code>): the bias of each rule, and the coverage of each interval.</li>
+<strong>Learn.</strong>
+<ul>
 <li>
-<strong>SAP planner</strong> (draft, v0.1). Before the data exist: twelve questions in four groups (estimand and role; switching pattern; data; assumptions), a status for each method with the reasons, two analyses that rest on different assumptions, what the SAP should state, and draft SAP wording (RPSFTM and simple two-stage from reviewed drafts; the others new), as Word or text.</li>
+<strong>Simulation lab</strong>: trials generated by trtswitch with a known answer: one trial with every method beside ITT and the truth; repeated trials with the bias, spread and coverage of each method; and trtswitch’s own study of re-censoring rules (<code>recensor_sim_rpsftm()</code>).</li>
 <li>
-<strong>Learn.</strong> Nine exercises for a short course or self-study, each opening the app with its data and settings (the numbers in the answers are checked by the tests), a one-minute tour, a glossary, the trtswitch vignettes, and the Guide with references and how to cite.</li>
+<strong>Vignettes</strong>: the trtswitch vignettes, with each example one click away.</li>
 <li>
-<strong>Validation.</strong> The checks, run in the user’s R session and downloadable as a dated report: RPSFTM against the rpsftm package, the final Cox model of every method refitted with survival, the vignette examples, reference values computed outside the app, the exported script in a clean session, and the data steps.</li>
+<strong>Methods and references</strong>: the key decisions (re-censoring, the interval, the secondary baseline), a glossary, <strong>how the numbers are checked</strong> (the checks run in the user’s R session and downloadable as a dated report: RPSFTM against the rpsftm package, the final Cox model of every method refitted with survival, the vignette examples, reference values computed outside the app, the exported script in a clean session, and the data steps), the references, how to cite, and how to run the app on your computer.</li>
+</ul>
+</li>
 </ol>
-<p>Also on the Analysis tab: key or all options, every other trtswitch argument for experts, the bootstrap distribution and a proportional-hazards test of the adjusted analysis, the run history (side by side, or restore a run’s settings), PNG/SVG/PDF and CSV/Word downloads, and, on the Data tab, a CSV template and data dictionary for each method. A public deployment can switch uploads off, and a course mode caps the bootstrap.</p>
+<p>Also on the Analysis tab: key or all options, every other trtswitch argument for experts, and PNG/SVG/PDF and CSV/Word downloads; on the Data tab, a CSV template and data dictionary for each method. A public deployment can switch uploads off, and a course mode caps the bootstrap.</p>
 </div>
 <div class="section level2">
 <h2 id="design-decisions">Design decisions<a class="anchor" aria-label="anchor" href="#design-decisions"></a>
@@ -140,7 +144,7 @@ R/analysis_extras.R app settings, key options, expert arguments, downloads, run 
 R/diagnostics.R     bootstrap distribution, proportional hazards, the survival::coxph refit
 R/sensitivity.R     one-click sensitivity analyses
 R/simlab.R          the simulation lab
-R/planner.R         the SAP planner
+R/writeup.R         the methods and results text, and the Compare summary
 R/validation.R      the validation checks and report
 R/report.R          the self-contained HTML report
 R/settings.R        settings as JSON, links
@@ -148,7 +152,7 @@ R/insights.R        summary sentence, before/after plot, traffic lights, IPE con
 R/summary_view.R    summary(fit) as structured HTML
 R/help_text.R       the explanations behind the (i) icons, and the glossary
 R/templates.R       data templates and dictionaries
-R/mod_*.R, guide.R  the tabs
+R/mod_*.R, guide.R  the tabs (guide.R: Methods and references, Methods at a glance)
 tests/testthat/     the tests, including browser tests (chromote)
 DEPLOY.md           the deployment plan, settings, privacy note
 dev/                the script that regenerates manifest.json
@@ -175,9 +179,11 @@ dev/                the script that regenerates manifest.json
 <li>
 <code>test-async.R</code>: a job in a daemon returns what the in-process run returns, and Cancel frees a daemon stuck in a bootstrap (skipped under R CMD check, as it starts R processes).</li>
 <li>
-<code>test-simlab-planner.R</code>, <code>test-learn-validation.R</code>, <code>test-extras.R</code>: the simulation lab (the default trial is the bundled example), the planner rules and wording, the numbers in the exercise answers, the validation checks, the diagnostics, expert arguments, history, templates, settings.</li>
+<code>test-writeup.R</code>: the methods and results text carries the numbers of each fit and follows the settings (bootstrap, re-censoring, the modifier, IPE convergence); Methods at a glance.</li>
 <li>
-<code>test-e2e.R</code>: the app in a real browser (Chrome, or Edge on Windows): the one-click example shows the reference result, the planner and exercises render, and the public version has no upload. Run with <code>NOT_CRAN=true</code>.</li>
+<code>test-simlab.R</code>, <code>test-validation.R</code>, <code>test-extras.R</code>: the simulation lab (the default trial is the bundled example), the tour, the validation checks, the diagnostics, expert arguments, history, templates, settings, the public version.</li>
+<li>
+<code>test-e2e.R</code>: the app in a real browser (Chrome, or Edge on Windows): the one-click example shows the reference result and the methods and results text, Methods at a glance and the validation page render, and the public version has no upload. Run with <code>NOT_CRAN=true</code>.</li>
 </ul>
 </div>
 </div>
