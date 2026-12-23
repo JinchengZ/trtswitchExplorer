@@ -3,7 +3,8 @@ Type: Package
 Title: A Shiny Front End for the 'trtswitch' Package
 Version: 0.2.1
 Authors@R: c(
-    person("Jincheng", "Zhou", role = c("aut", "cre"), email = "jeni.jincheng.zhou@gmail.com"),
+    person("Jincheng", "Zhou", role = c("aut", "cre"), email = "jeni.jincheng.zhou@gmail.com",
+           comment = c(ORCID = "0000-0003-2641-2495")),
     person("Kaifeng", "Lu", role = "aut", email = "kaifenglu@gmail.com",
            comment = c(ORCID = "0000-0002-6160-7119")))
 Description: Runs the six treatment-switching adjustments of the 'trtswitch'
